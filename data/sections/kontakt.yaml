@@ -15,4 +15,5 @@ donate:
   alt: QR kód pro platbu
 video:
   title: Bohoslužby živě
+  provider: YouTube
   url: "https://www.youtube-nocookie.com/embed/live_stream?channel=UCPoRdlFsCPYOdnCI506n68A"

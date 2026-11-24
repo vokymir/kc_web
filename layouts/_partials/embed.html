@@ -1,2 +1,12 @@
-{{/* Context: {url, title, ratio?} */}}
-<iframe class="embed" src="{{ .url }}" title="{{ .title }}" style="aspect-ratio:{{ .ratio | default "16/9" }}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+{{/* Context: {url, title, provider, ratio?}. Third-party iframe is created by consent.js only after opt-in. */}}
+{{ $c := hugo.Data.consent }}
+<div data-embed data-src="{{ .url }}" data-title="{{ .title }}" data-ratio="{{ .ratio | default "16x9" }}">
+  <div class="card card-body text-center bg-body-secondary border-0" data-embed-gate>
+    <h3 class="h6">{{ .title }}</h3>
+    <p class="small mb-3">{{ replace $c.embed_text "{provider}" .provider }}</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <button type="button" class="btn btn-primary btn-sm d-none" data-consent-embeds>{{ $c.embed_accept }}</button>
+      <a class="btn btn-outline-primary btn-sm" href="{{ .url }}" target="_blank" rel="noopener">{{ $c.embed_open }}</a>
+    </div>
+  </div>
+</div>

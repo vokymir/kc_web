@@ -1,12 +1,12 @@
 {{ define "main" }}
-<div class="section"><div class="container">
+<div class="container py-5">
   <div class="prose"><h1>{{ .Title }}</h1>{{ .Content }}</div>
   {{ range .Pages.ByDate.Reverse }}
-  <article class="dotace prose" id="{{ path.Base .Path }}">
-    {{ with .Params.banner }}{{ partial "image.html" (dict "src" . "alt" $.Params.banner_alt "width" 1200 "class" "dotace__banner") }}{{ end }}
+  <article class="prose border-top border-4 border-secondary pt-4 mt-5" id="{{ path.Base .Path }}">
+    {{ with .Params.banner }}{{ partial "image.html" (dict "src" . "alt" $.Params.banner_alt "width" 1200 "class" "img-fluid rounded mb-3") }}{{ end }}
     <h2>{{ .Title }}</h2>
     {{ .Content }}
   </article>
   {{ end }}
-</div></div>
+</div>
 {{ end }}

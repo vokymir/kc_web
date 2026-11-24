@@ -2,11 +2,13 @@
 title: Zásady cookies
 url: /cookies/
 ---
-Web ukládá jen minimum dat.
+Bez vašeho souhlasu web ukládá jen jedno cookie a nenavazuje spojení s žádnou třetí stranou (písma i knihovny hostujeme sami).
 
-- **kc_consent** – uloží vaši volbu ohledně cookies (1 rok). Nezbytné.
-- **_ga, _ga_\*** – Google Analytics, anonymní statistika návštěvnosti (až 2 roky). Jen s vaším souhlasem; při odmítnutí se vůbec nenačte.
+| Cookie | Účel | Platnost | Souhlas |
+|---|---|---|---|
+| kc_consent | uložení vaší volby | 12 měsíců | není třeba (nezbytné) |
+| _ga, _ga_* | Google Analytics, statistika návštěvnosti | až 24 měsíců | **Analytika** |
 
-Vložený obsah (kalendář Google, YouTube, Mapy.cz, virtuální prohlídka) může cookies nastavovat sám podle pravidel svého provozovatele.
+**Vložený obsah** (kalendář Google, YouTube, Mapy.cz, virtuální prohlídka CloudPano) se načte až po vašem souhlasu nebo kliknutí na „Načíst obsah“. Poté může jeho poskytovatel ukládat vlastní cookies podle svých pravidel. Bez souhlasu můžete obsah otevřít přímo u poskytovatele.
 
-Volbu můžete kdykoli změnit odkazem „Nastavení cookies“ v patičce.
+Souhlas můžete kdykoli změnit nebo odvolat odkazem „Nastavení cookies“ v patičce. Při odvolání smažeme cookies Google Analytics a vložený obsah se odstraní ze stránky; cookies třetích stran si smažete v nastavení prohlížeče.

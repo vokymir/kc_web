@@ -1,6 +1,6 @@
 <h2>{{ .title }}</h2>
 {{ with .text }}<p class="lead">{{ . }}</p>{{ end }}
-<div class="grid">
-  <div>{{ partial "embed.html" .map }}</div>
-  <div><h3>{{ .vr.title }}</h3>{{ partial "embed.html" .vr }}</div>
+<div class="row g-4">
+  <div class="col-lg-6">{{ partial "embed.html" .map }}</div>
+  <div class="col-lg-6">{{ partial "embed.html" .vr }}</div>
 </div>

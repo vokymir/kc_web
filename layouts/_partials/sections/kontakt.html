@@ -1,23 +1,22 @@
-<h2>{{ .title }}</h2>
-<div class="grid grid--top">
-  <div>
-    <h3>{{ hugo.Data.site.org.name }}</h3>
-    <dl class="facts">{{ range hugo.Data.site.org.facts }}{{ if .value }}<dt>{{ .label }}</dt><dd>{{ .value }}</dd>{{ end }}{{ end }}</dl>
+<h2 class="mb-4">{{ .title }}</h2>
+<div class="row g-4">
+  <div class="col-md-6">
+    <h3 class="h5">{{ hugo.Data.site.org.name }}</h3>
+    <dl class="row mb-0">{{ range hugo.Data.site.org.facts }}{{ if .value }}<dt class="col-5 col-lg-4">{{ .label }}</dt><dd class="col-7 col-lg-8">{{ .value }}</dd>{{ end }}{{ end }}</dl>
   </div>
-  <div class="stack">
-    <div>
-      <h3>{{ .people_title }}</h3>
-      <ul class="people">{{ range .people }}
-        <li><b>{{ .name }}</b>, {{ .role }}<br><a href="tel:{{ replace .phone " " "" }}">{{ .phone }}</a><br><a href="mailto:{{ .email }}">{{ .email }}</a></li>
-      {{ end }}</ul>
-    </div>
-    <div><h3>{{ .links_title }}</h3>{{ partial "links.html" .links }}</div>
+  <div class="col-md-6">
+    <h3 class="h5">{{ .people_title }}</h3>
+    <ul class="list-unstyled">{{ range .people }}
+      <li class="mb-2"><strong>{{ .name }}</strong>, {{ .role }}<br><a href="tel:{{ replace .phone " " "" }}">{{ .phone }}</a><br><a href="mailto:{{ .email }}">{{ .email }}</a></li>
+    {{ end }}</ul>
+    <h3 class="h5 mt-4">{{ .links_title }}</h3>
+    {{ partial "links.html" .links }}
     {{ with .donate }}
-    <div class="donate">
-      <div><h3>{{ .title }}</h3><p>{{ .account }}</p></div>
-      {{ partial "image.html" (dict "src" .image "alt" .alt "width" 160 "class" "donate__qr") }}
+    <div class="card card-body flex-row align-items-center justify-content-between gap-3 mt-4">
+      <div><h3 class="h5">{{ .title }}</h3><p class="mb-0">{{ .account }}</p></div>
+      {{ partial "image.html" (dict "src" .image "alt" .alt "width" 160 "class" "img-fluid flex-shrink-0" ) }}
     </div>
     {{ end }}
   </div>
+  {{ with .video }}<div class="col-lg-8"><h3 class="h5">{{ .title }}</h3>{{ partial "embed.html" . }}</div>{{ end }}
 </div>
-{{ with .video }}<h3 class="gap-top">{{ .title }}</h3>{{ partial "embed.html" . }}{{ end }}

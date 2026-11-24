@@ -1,0 +1,15 @@
+{
+  "name": "kcentrum",
+  "private": true,
+  "scripts": {
+    "dev": "hugo server",
+    "build": "hugo build --minify --gc"
+  },
+  "devDependencies": {
+    "@fullhuman/postcss-purgecss": "^5.0.0",
+    "bootstrap": "^5.3.3",
+    "postcss": "^8.5.33",
+    "postcss-cli": "^11.0.0",
+    "postcss-import": "^16.0.0"
+  }
+}

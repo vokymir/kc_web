@@ -1,19 +1,24 @@
 <h2>{{ .title }}</h2>
 <p class="lead">{{ .text }}</p>
 {{ partial "embed.html" .embed }}
-<div class="grid grid--top">
-  <div>
-    <h3>{{ .regular_title }}</h3>
-    <dl class="schedule">{{ range .regular }}
-      <dt>{{ .day }}</dt>
-      <dd>{{ range .items }}<span>{{ with .time }}<b>{{ . }}</b> {{ end }}{{ .text }}</span>{{ end }}</dd>
+<div class="row g-4 mt-1">
+  <div class="col-lg-6">
+    <h3 class="h5">{{ .regular_title }}</h3>
+    <dl class="row mb-0">{{ range .regular }}
+      <dt class="col-4 col-xl-3">{{ .day }}</dt>
+      <dd class="col-8 col-xl-9">{{ range .items }}<div>{{ with .time }}<strong>{{ . }}</strong> {{ end }}{{ .text }}</div>{{ end }}</dd>
     {{ end }}</dl>
   </div>
-  <div>
-    {{ range .howto }}
-    <details class="howto"><summary>{{ .title }}</summary>
-      <ol>{{ range .steps }}<li>{{ . | markdownify }}</li>{{ end }}</ol>
-    </details>
-    {{ end }}
+  <div class="col-lg-6">
+    <div class="accordion" id="howto">
+      {{ range $i, $h := .howto }}
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#howto-{{ $i }}" aria-expanded="false" aria-controls="howto-{{ $i }}">{{ $h.title }}</button></h3>
+        <div id="howto-{{ $i }}" class="accordion-collapse collapse" data-bs-parent="#howto">
+          <div class="accordion-body"><ol class="mb-0">{{ range $h.steps }}<li>{{ . | markdownify }}</li>{{ end }}</ol></div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
   </div>
 </div>

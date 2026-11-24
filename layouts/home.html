@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ range hugo.Data.home.sections }}
-<section id="{{ . }}" class="section section--{{ . }}">
-  <div class="container">{{ partial (printf "sections/%s.html" .) (index hugo.Data.sections .) }}</div>
+<section id="{{ .name }}" class="{{ .class }}">
+  <div class="container">{{ partial (printf "sections/%s.html" .name) (index hugo.Data.sections .name) }}</div>
 </section>
 {{ end }}
 {{ end }}

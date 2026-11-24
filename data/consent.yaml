@@ -1,9 +1,19 @@
-# Google Analytics 4 measurement ID (G-XXXXXXXXXX).
-# Leave empty = no cookie banner and no analytics at all.
-ga_id: "G-XXXXXXXXXX"
-text: Ukládáme jen cookie s vaší volbou a – když dovolíte – měříme návštěvnost přes Google Analytics.
+# Cookie consent. Nothing but the consent cookie is stored before the visitor opts in.
+ga_id: "G-XXXXXXXXXX"      # GA4 measurement ID; empty = no analytics option at all
+days: 365                  # how long the choice is remembered
+title: Cookies a soukromí
+text: Ukládáme jen cookie s vaší volbou. Google Analytics a vložený obsah (mapy, kalendář, YouTube) načteme až s vaším souhlasem.
 more_label: Podrobnosti
 more_url: /cookies/
-accept: Povolit
-reject: Odmítnout
-manage: Nastavení cookies   # link in footer to change the choice
+reject_all: Odmítnout vše
+accept_all: Povolit vše
+settings: Nastavení
+save: Uložit výběr
+manage: Nastavení cookies          # footer link to reopen
+categories:
+  necessary: {label: Nezbytné, text: "uložení vaší volby (kc_consent), vždy zapnuto."}
+  analytics: {label: Analytika, text: "Google Analytics, anonymní statistika návštěvnosti."}
+  embeds: {label: Vložený obsah, text: "Google (kalendář), YouTube, Mapy.cz, virtuální prohlídka. Poskytovatelé mohou ukládat cookies."}
+embed_text: "Tento obsah poskytuje {provider}. Po načtení může ukládat cookies a zpracovávat vaše údaje."
+embed_accept: Načíst obsah
+embed_open: Otevřít u poskytovatele

@@ -3,7 +3,8 @@ text: Všechny akce na jednom místě. Přidejte si ho do svého kalendáře, a�
 embed:
   url: "https://calendar.google.com/calendar/embed?wkst=2&ctz=Europe%2FPrague&showPrint=0&title=Akce%20v%20Komensk%C3%A9ho%20centru&src=Y19nMGMzZ3ZhOGU0OHE5dGIyZzFtNGs0c2NtNEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&src=Y19lZGNkYmMyZmJiNWNjODA0YmQ0ZmZiMzFlMjI0MmE1ZjVhMDFiYTZmYzQ0NWZkYzdmNDA0Mzk4OTkxMWVlNmY1QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y19uNm1vZWdjYThuZms1ZmlwYnVsOWs1OTEyb0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%233f51b5&color=%23f09300&color=%23d50000"
   title: Kalendář akcí Komenského centra
-  ratio: "4/3"
+  provider: Google
+  ratio: 4x3
 regular_title: Pravidelné aktivity
 regular:
   - day: Úterý

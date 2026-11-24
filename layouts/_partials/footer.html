@@ -1,7 +1,9 @@
 {{ with hugo.Data.site.footer }}
-<footer class="footer"><div class="container">
-  <ul class="links">{{ range .links }}<li><a href="{{ .url }}" rel="noopener">{{ .label }}</a></li>{{ end }}</ul>
-  <p>{{ replace .copyright "{year}" (now.Format "2006") }}
-  {{ with hugo.Data.consent }}{{ if .ga_id }} · <button type="button" class="linkbtn" data-consent-open>{{ .manage }}</button>{{ end }}{{ end }}</p>
-</div></footer>
+<footer class="bg-black text-white py-4 small">
+  <div class="container">
+    <ul class="list-inline mb-2">{{ range .links }}<li class="list-inline-item me-3"><a class="link-warning" href="{{ .url }}" rel="noopener">{{ .label }}</a></li>{{ end }}</ul>
+    <p class="mb-0">{{ replace .copyright "{year}" (now.Format "2006") }} ·
+      <button type="button" class="btn btn-link btn-sm p-0 align-baseline link-light" data-consent-open>{{ hugo.Data.consent.manage }}</button></p>
+  </div>
+</footer>
 {{ end }}

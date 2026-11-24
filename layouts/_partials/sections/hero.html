@@ -1,2 +1,6 @@
-{{ partial "image.html" (dict "src" .image "alt" .alt "width" 1600 "class" "hero__img" "eager" true) }}
-<div class="hero__body"><h1>{{ .title }}</h1><p>{{ .subtitle }}</p></div>
+{{ partial "image.html" (dict "src" .image "alt" .alt "width" 1600 "class" "position-absolute top-0 start-0 w-100 h-100 object-fit-cover" "eager" true) }}
+<div class="position-absolute top-0 start-0 w-100 h-100 hero-overlay"></div>
+<div class="position-relative py-5 col-lg-7">
+  <h1 class="display-5 fw-bold text-white mb-2">{{ .title }}</h1>
+  <p class="lead mb-0">{{ .subtitle }}</p>
+</div>

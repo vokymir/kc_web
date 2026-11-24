@@ -4,6 +4,15 @@ defaultContentLanguage: cs
 title: Komenského centrum v Přešticích
 disableKinds: [taxonomy, term]
 minify: {minifyOutput: true}
+build:
+  buildStats: {enable: true}          # hugo_stats.json -> PurgeCSS
+  cachebusters:
+    - {source: 'assets/notwatching/hugo_stats\.json', target: 'css'}
+    - {source: 'postcss\.config\.js', target: 'css'}
+module:
+  mounts:
+    - {source: assets, target: assets}
+    - {source: hugo_stats.json, target: assets/notwatching/hugo_stats.json, disableWatch: true}
 params:
   description: Výstavy, přednášky, koncerty, práce s dětmi, péče o seniory, tanec, bohoslužby. Místo, kde se slova naplňují v činech.
 mediaTypes:

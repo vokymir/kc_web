@@ -1,17 +1,21 @@
-# kcentrum.eu (Hugo ≥ 0.163, extended)
-`hugo server` · `hugo build --minify` · check deprecations: `hugo build --logLevel info | grep deprecate`
+# kcentrum.eu (Hugo ≥ 0.163 extended + Bootstrap 5.3)
+Setup: `npm install` (Node needed for PostCSS/esbuild deps), then `hugo server` / `npm run build`.
+Production build purges unused Bootstrap CSS (PurgeCSS fed by Hugo's `hugo_stats.json`); JS bundles only Bootstrap's Collapse (menu, accordion, cookie settings).
+If a class is added by JS at runtime, add it to `safelist` in `postcss.config.js`.
 
 | Edit | Where |
 |---|---|
-| Section texts / order | `data/sections/<id>.yaml`, `data/home.yaml` |
+| Section texts | `data/sections/<id>.yaml` |
+| Section order + wrapper classes (backgrounds) | `data/home.yaml` |
 | Menu, footer, org facts, link labels | `data/site.yaml` |
-| Analytics ID + cookie banner texts | `data/consent.yaml` (empty `ga_id` = no banner, no analytics) |
+| Analytics ID, cookie texts, categories | `data/consent.yaml` |
 | Services (cards) | `content/sluzby/*.md` |
-| Dotace | `hugo new dotace/x.md` → newest first; `draft: true` hides |
-| Redirects | `data/redirects.yaml` → `public/redirects.conf` (nginx) |
-| Layout | `layouts/_partials/sections/*.html`; styles `assets/css/main.css` |
-| Images | `assets/images/` (`# orig:` comments show where the old site has them) |
-| Fonts | `static/fonts/Ubuntu-{Regular,Bold}.woff2` |
+| Dotace | `hugo new dotace/x.md` (draft by default; newest first) |
+| Redirects (nginx) | `data/redirects.yaml` → `public/redirects.conf` |
+| Layout | `layouts/_partials/sections/*.html` (Bootstrap classes) |
+| Brand colours, font | top of `assets/css/main.css` |
+| Images / fonts | `assets/images/` · `static/fonts/Ubuntu-{Regular,Bold}.woff2` |
 
-New section: partial + data yaml with the same name, add to `data/home.yaml`, add a nav item.
-Cookie consent: cookie `kc_consent` (granted/denied, 1 year); GA loads only after "granted"; changing to "denied" removes `_ga*` cookies.
+Consent: only cookie `kc_consent` before opt-in. Google Analytics and all third-party iframes load after opt-in
+(banner: Reject all / Accept all / Settings, equal prominence; withdrawal via footer link removes `_ga*` and iframes).
+New third-party embed = use partial `embed.html` (never a raw iframe).
