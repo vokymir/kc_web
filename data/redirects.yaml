@@ -1,0 +1,5 @@
+# Old paths -> new anchors. Generates public/_redirects (Netlify/Cloudflare)
+# and public/redirects.conf (nginx, `include` it in the server block).
+- {from: /kalendar,  to: "/#kalendar"}
+- {from: /kontakt,   to: "/#kontakt"}
+- {from: /sbor,      to: "/#sbor"}

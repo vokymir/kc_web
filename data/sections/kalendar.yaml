@@ -1,0 +1,8 @@
+title: Kalendář
+text: Všechny akce na jednom místě. Přidejte si ho do svého kalendáře.
+embed: {url: "https://calendar.google.com/calendar/embed?src=TODO", title: Kalendář akcí, ratio: "4/3"}
+howto:
+  - title: Přidat do Google kalendáře
+    steps: ["Otevřete [kalendář](https://calendar.google.com/)", "Klikněte na **+** u Další kalendáře → Z adresy URL", "Vložte adresu TODO"]
+  - title: Přidat do iPhonu
+    steps: ["Nastavení → Kalendář → Účty → Přidat účet → Jiné", "Přidat odebíraný kalendář", "Vložte adresu TODO"]

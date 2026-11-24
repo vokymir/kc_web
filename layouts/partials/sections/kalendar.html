@@ -1,0 +1,8 @@
+<h2>{{ .title }}</h2>
+<p class="lead">{{ .text }}</p>
+{{ partial "embed.html" .embed }}
+{{ range .howto }}
+<details class="howto"><summary>{{ .title }}</summary>
+  <ol>{{ range .steps }}<li>{{ . | markdownify }}</li>{{ end }}</ol>
+</details>
+{{ end }}

@@ -1,0 +1,2 @@
+{{/* Context: {url, title, ratio?} */}}
+<iframe class="embed" src="{{ .url }}" title="{{ .title }}" style="aspect-ratio:{{ .ratio | default "16/9" }}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>

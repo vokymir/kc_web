@@ -1,0 +1,12 @@
+{{/* Context: {src, alt, width, class?, eager?}. src lives in assets/images. */}}
+{{ $img := resources.Get (printf "images/%s" .src) }}
+{{ if not $img }}{{ errorf "image not found: assets/images/%s" .src }}{{ end }}
+{{ $alt := .alt | default "" }}{{ $loading := cond (.eager | default false) "eager" "lazy" }}
+{{ if eq $img.MediaType.SubType "svg" }}
+<img class="{{ .class }}" src="{{ $img.RelPermalink }}" alt="{{ $alt }}" loading="{{ $loading }}">
+{{ else }}
+{{ $w := int (math.Min (float .width) (float $img.Width)) }}
+{{ $a := $img.Resize (printf "%dx webp q80" $w) }}
+{{ $b := $img.Resize (printf "%dx webp q80" (int (math.Min (mul $w 2.0) (float $img.Width)))) }}
+<img class="{{ .class }}" src="{{ $a.RelPermalink }}" srcset="{{ $a.RelPermalink }} {{ $a.Width }}w, {{ $b.RelPermalink }} {{ $b.Width }}w" sizes="(min-width:60rem) {{ $w }}px, 100vw" width="{{ $a.Width }}" height="{{ $a.Height }}" alt="{{ $alt }}" loading="{{ $loading }}">
+{{ end }}

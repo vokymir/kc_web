@@ -1,0 +1,9 @@
+title: Kontakt
+people_title: Kontaktní osoby
+people:
+  - {role: Pastor, name: Jan Novák, phone: "+420 123 456 789", email: pastor@kcentrum.eu}
+  - {role: Mateřské centrum, name: Jana Nováková, phone: "+420 123 456 780", email: mc@kcentrum.eu}
+links:                      # same format as services' links
+  - {type: fb, url: "https://facebook.com/"}
+  - {type: yt, url: "https://youtube.com/"}
+video: {url: "https://www.youtube-nocookie.com/embed/TODO", title: Video o nás}

@@ -1,0 +1,24 @@
+nav:
+  - {label: Kdo jsme, href: "/#kdo-jsme"}
+  - {label: Služby,   href: "/#sluzby"}
+  - {label: Kalendář, href: "/#kalendar"}
+  - {label: Kontakt,  href: "/#kontakt"}
+  - {label: Mapa,     href: "/#mapa"}
+  - {label: Dotace,   href: "/dotace/"}
+
+# Shared link types -> label. Used by services, contacts, anywhere via partial "links.html"
+linktypes: {fb: Facebook, ig: Instagram, yt: YouTube, web: Web}
+
+org:
+  name: Křesťanské centrum Přeštice   # TODO
+  facts:                              # rendered generically as a definition list
+    - {label: Adresa, value: "Ulice 1, 334 01 Přeštice"}
+    - {label: IČO, value: "00000000"}
+    - {label: Datová schránka, value: abcdefg}
+    - {label: Bankovní účet, value: "000000000/0000"}
+
+footer:
+  copyright: "© {year} Křesťanské centrum Přeštice"   # {year} is replaced at build
+  links:
+    - {label: Evangnet, url: "https://evangnet.cz"}
+    - {label: Facebook, url: "https://facebook.com/"}

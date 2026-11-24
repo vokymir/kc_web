@@ -1,0 +1,16 @@
+<h2>{{ .title }}</h2>
+<div class="contact">
+  <div>
+    <h3>{{ site.Data.site.org.name }}</h3>
+    <dl class="facts">{{ range site.Data.site.org.facts }}<dt>{{ .label }}</dt><dd>{{ .value }}</dd>{{ end }}</dl>
+    {{ partial "links.html" .links }}
+  </div>
+  <div>
+    <h3>{{ .people_title }}</h3>
+    <ul class="people">{{ range .people }}
+      <li><strong>{{ .name }}</strong>, {{ .role }}<br>
+        <a href="tel:{{ replace .phone " " "" }}">{{ .phone }}</a> · <a href="mailto:{{ .email }}">{{ .email }}</a></li>
+    {{ end }}</ul>
+  </div>
+  {{ with .video }}<div class="contact__video">{{ partial "embed.html" . }}</div>{{ end }}
+</div>
