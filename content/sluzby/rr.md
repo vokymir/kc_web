@@ -1,12 +1,10 @@
 ---
-title: "RR"
+title: Royal Rangers
 weight: 3
 image: rr.svg
-alt: "TODO"
+alt: Royal Rangers na táboře
 links:
-  - {type: fb, url: "https://facebook.com/"}
-  - {type: ig, url: "https://instagram.com/"}
-  - {type: yt, url: "https://youtube.com/"}
-  - {type: web, url: "https://example.com/"}
+  - {type: fb, url: "https://www.facebook.com/prestice.royalrangers"}
+  - {type: web, url: "https://www.prestice.royalrangers.cz/"}
 ---
-Krátký popis služby (markdown).
+Mezinárodní organizace pro děti a mládež založená na křesťanských hodnotách. 55. Přední hlídka v Přešticích působí od 1. 9. 2013.

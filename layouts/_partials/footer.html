@@ -1,0 +1,7 @@
+{{ with hugo.Data.site.footer }}
+<footer class="footer"><div class="container">
+  <ul class="links">{{ range .links }}<li><a href="{{ .url }}" rel="noopener">{{ .label }}</a></li>{{ end }}</ul>
+  <p>{{ replace .copyright "{year}" (now.Format "2006") }}
+  {{ with hugo.Data.consent }}{{ if .ga_id }} · <button type="button" class="linkbtn" data-consent-open>{{ .manage }}</button>{{ end }}{{ end }}</p>
+</div></footer>
+{{ end }}

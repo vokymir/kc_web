@@ -1,12 +1,10 @@
 ---
-title: "Stacionář"
-weight: 4
+title: Denní stacionář Kristián
+weight: 5
 image: stacionar.svg
-alt: "Klienti stacionáře"
+alt: Denní stacionář Kristián
 links:
-  - {type: fb, url: "https://facebook.com/"}
-  - {type: ig, url: "https://instagram.com/"}
-  - {type: yt, url: "https://youtube.com/"}
-  - {type: web, url: "https://example.com/"}
+  - {type: fb, url: "https://www.facebook.com/dskristian.cz"}
+  - {type: web, url: "http://www.dskristian.cz/"}
 ---
-Krátký popis služby (markdown).
+Bezpečná odborná ambulantní služba pro dospělé od 27 let a seniory, kteří potřebují pravidelnou pomoc. Běží každý den.

@@ -1,7 +1,0 @@
-{{ define "main" }}
-{{ range site.Data.home.sections }}
-<section id="{{ . }}" class="section section--{{ . }}">
-  <div class="container">{{ partial (printf "sections/%s.html" .) (index site.Data.sections .) }}</div>
-</section>
-{{ end }}
-{{ end }}

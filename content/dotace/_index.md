@@ -1,5 +1,5 @@
 ---
-title: Dotace
-description: Projekty podpořené z dotací
+title: Dotace a projekty
+description: Projekty Komenského centra podpořené z dotací
 ---
-Úvodní text stránky (volitelný).
+Projekty, které se podařilo uskutečnit díky podpoře Evropské unie, církve a dalších poskytovatelů.

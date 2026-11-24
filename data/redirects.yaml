@@ -1,5 +1,14 @@
-# Old paths -> new anchors. Generates public/_redirects (Netlify/Cloudflare)
-# and public/redirects.conf (nginx, `include` it in the server block).
-- {from: /kalendar,  to: "/#kalendar"}
-- {from: /kontakt,   to: "/#kontakt"}
-- {from: /sbor,      to: "/#sbor"}
+# Source of redirects.conf (nginx). Hash anchors can't be done by Hugo aliases.
+kcentrum:               # old kcentrum.eu paths -> new anchors
+  - {from: /kdo-jsme, to: "/#kdo-jsme"}
+  - {from: /co-delame, to: "/#sluzby"}
+  - {from: /co-nas-bavi, to: "/#sluzby"}
+  - {from: /kalendar, to: "/#kalendar"}
+  - {from: /kontakt, to: "/#kontakt"}
+  - {from: /kurz, to: "/#kurz"}
+  - {from: /youtube, to: "https://www.youtube.com/kcentrum"}
+evangnet:               # old prestice.evangnet.cz/?page_id=N
+  - {page_id: 135, to: "https://kcentrum.eu/#sbor"}
+  - {page_id: 909, to: "https://kcentrum.eu/#kdo-jsme"}
+  - {page_id: 9,   to: "https://kcentrum.eu/#kontakt"}
+  - {page_id: 2921, to: "https://kcentrum.eu/dotace/"}

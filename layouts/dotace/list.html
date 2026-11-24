@@ -1,9 +1,8 @@
 {{ define "main" }}
-<div class="section"><div class="container prose">
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
+<div class="section"><div class="container">
+  <div class="prose"><h1>{{ .Title }}</h1>{{ .Content }}</div>
   {{ range .Pages.ByDate.Reverse }}
-  <article class="dotace" id="{{ .File.ContentBaseName }}">
+  <article class="dotace prose" id="{{ path.Base .Path }}">
     {{ with .Params.banner }}{{ partial "image.html" (dict "src" . "alt" $.Params.banner_alt "width" 1200 "class" "dotace__banner") }}{{ end }}
     <h2>{{ .Title }}</h2>
     {{ .Content }}

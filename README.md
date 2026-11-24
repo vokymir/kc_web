@@ -1,16 +1,17 @@
-# kcentrum.eu (Hugo)
-`hugo server` / `hugo --minify`. Needs Hugo extended >= 0.128 (webp resize).
+# kcentrum.eu (Hugo ≥ 0.163, extended)
+`hugo server` · `hugo build --minify` · check deprecations: `hugo build --logLevel info | grep deprecate`
 
-Where to edit what:
-- Texts per section: `data/sections/<id>.yaml`
-- Order of sections: `data/home.yaml`
-- Menu, footer, org facts (address, ICO...), link labels: `data/site.yaml`
-- Services: `content/sluzby/*.md` (front matter + short markdown body; weight = order)
-- Dotace: `hugo new dotace/<name>.md` (starts as draft; newest first on /dotace/)
-- Old URL redirects: `data/redirects.yaml` (outputs `_redirects` + `redirects.conf` for nginx)
-- Layout: `layouts/partials/sections/*.html`; styles: `assets/css/main.css` (tokens at top)
-- Images: `assets/images/` (auto-resized to webp); fonts: `static/fonts/Ubuntu-{Regular,Bold}.woff2`
+| Edit | Where |
+|---|---|
+| Section texts / order | `data/sections/<id>.yaml`, `data/home.yaml` |
+| Menu, footer, org facts, link labels | `data/site.yaml` |
+| Analytics ID + cookie banner texts | `data/consent.yaml` (empty `ga_id` = no banner, no analytics) |
+| Services (cards) | `content/sluzby/*.md` |
+| Dotace | `hugo new dotace/x.md` → newest first; `draft: true` hides |
+| Redirects | `data/redirects.yaml` → `public/redirects.conf` (nginx) |
+| Layout | `layouts/_partials/sections/*.html`; styles `assets/css/main.css` |
+| Images | `assets/images/` (`# orig:` comments show where the old site has them) |
+| Fonts | `static/fonts/Ubuntu-{Regular,Bold}.woff2` |
 
-New section: create partial + data yaml with the same name, add the name to `data/home.yaml`, add a nav item.
-
-evangnet host-level redirect (nginx): `return 301 https://kcentrum.eu$request_uri;`
+New section: partial + data yaml with the same name, add to `data/home.yaml`, add a nav item.
+Cookie consent: cookie `kc_consent` (granted/denied, 1 year); GA loads only after "granted"; changing to "denied" removes `_ga*` cookies.

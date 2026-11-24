@@ -1,7 +1,9 @@
 title: Kdo jsme
-image: about.svg
-alt: Popis fotografie
+image: about.svg     # orig: https://kcentrum.eu/wp-content/uploads/2022/05/Vchod-z-Machovy-ulice.jpg
+alt: Vchod do Komenského centra z Máchovy ulice
 text: |
-  Krátký text o nás. Markdown funguje.
+  Jsme farní sbor Českobratrské církve evangelické v Přešticích. Navazujeme na českou reformaci a bratrskou tradici, jejímž posledním biskupem byl J. A. Komenský. Stejně jako on chceme sloužit lidem ve vzdělávání, kultuře i v duchovním a společenském životě.
 
-  Druhý odstavec.
+  V Komenského centru se scházejí děti, rodiče, mládež i senioři. Pořádáme bohoslužby, výstavy, přednášky, koncerty a provozujeme denní stacionář.
+
+  **Bohoslužby jsou každou neděli v 9:00**, můžete je sledovat i [živě na YouTube](https://www.youtube.com/kcentrum).

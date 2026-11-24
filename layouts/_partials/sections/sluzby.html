@@ -1,0 +1,10 @@
+<h2>{{ .title }}</h2>
+{{ with .intro }}<p class="lead">{{ . }}</p>{{ end }}
+<div class="grid grid--cards">
+{{ range (site.GetPage "sluzby").Pages.ByWeight }}
+  <article class="card" id="{{ path.Base .Path }}">
+    {{ partial "image.html" (dict "src" .Params.image "alt" .Params.alt "width" 600 "class" "card__img") }}
+    <div class="card__body"><h3>{{ .Title }}</h3>{{ .Content }}{{ partial "links.html" .Params.links }}</div>
+  </article>
+{{ end }}
+</div>

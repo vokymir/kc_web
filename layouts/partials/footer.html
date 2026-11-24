@@ -1,6 +1,0 @@
-{{ with site.Data.site.footer }}
-<footer class="footer"><div class="container footer__inner">
-  <p>{{ replace .copyright "{year}" (now.Format "2006") }}</p>
-  <ul class="links">{{ range .links }}<li><a href="{{ .url }}" rel="noopener">{{ .label }}</a></li>{{ end }}</ul>
-</div></footer>
-{{ end }}

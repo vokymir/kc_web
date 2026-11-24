@@ -1,0 +1,19 @@
+<h2>{{ .title }}</h2>
+<p class="lead">{{ .text }}</p>
+{{ partial "embed.html" .embed }}
+<div class="grid grid--top">
+  <div>
+    <h3>{{ .regular_title }}</h3>
+    <dl class="schedule">{{ range .regular }}
+      <dt>{{ .day }}</dt>
+      <dd>{{ range .items }}<span>{{ with .time }}<b>{{ . }}</b> {{ end }}{{ .text }}</span>{{ end }}</dd>
+    {{ end }}</dl>
+  </div>
+  <div>
+    {{ range .howto }}
+    <details class="howto"><summary>{{ .title }}</summary>
+      <ol>{{ range .steps }}<li>{{ . | markdownify }}</li>{{ end }}</ol>
+    </details>
+    {{ end }}
+  </div>
+</div>

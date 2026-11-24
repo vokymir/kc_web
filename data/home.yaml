@@ -1,3 +1,3 @@
-# Order of sections on the home page. Each name = layouts/partials/sections/<name>.html
-# + data/sections/<name>.yaml + the #anchor id.
+# Order of sections on the home page. name = partial in layouts/_partials/sections/
+# = data file in data/sections/ = #anchor id.
 sections: [hero, kdo-jsme, sluzby, kalendar, kontakt, mapa]

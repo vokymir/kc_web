@@ -1,12 +1,9 @@
 ---
-title: "Mateřské centrum"
+title: Mateřské centrum
 weight: 2
-image: mc.svg
-alt: "Děti při hře"
+image: mc.svg       # orig: https://kcentrum.eu/wp-content/uploads/2022/08/MATERSKE-CENTRUM-1024x768.jpg
+alt: Maminky s dětmi v mateřském centru
 links:
-  - {type: fb, url: "https://facebook.com/"}
-  - {type: ig, url: "https://instagram.com/"}
-  - {type: yt, url: "https://youtube.com/"}
-  - {type: web, url: "https://example.com/"}
+  - {type: fb, url: "https://www.facebook.com/materskecentrumprestice"}
 ---
-Krátký popis služby (markdown).
+Setkání pro maminky s dětmi předškolního věku: pohádky a písničky pro děti, tvoření, přednášky a povídání u kávy pro maminky. Vítaní jsou i tatínkové.

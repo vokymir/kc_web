@@ -1,24 +1,32 @@
+logo: logo.svg
 nav:
   - {label: Kdo jsme, href: "/#kdo-jsme"}
-  - {label: Služby,   href: "/#sluzby"}
+  - {label: Co děláme, href: "/#sluzby"}
   - {label: Kalendář, href: "/#kalendar"}
-  - {label: Kontakt,  href: "/#kontakt"}
-  - {label: Mapa,     href: "/#mapa"}
-  - {label: Dotace,   href: "/dotace/"}
+  - {label: Kontakt, href: "/#kontakt"}
+  - {label: Mapa, href: "/#mapa"}
+  - {label: Dotace, href: "/dotace/"}
 
-# Shared link types -> label. Used by services, contacts, anywhere via partial "links.html"
-linktypes: {fb: Facebook, ig: Instagram, yt: YouTube, web: Web}
+# Link type -> default label (see partial links.html). Any link may override with `label:`.
+linktypes: {fb: Facebook, ig: Instagram, yt: YouTube, web: Web, msg: Messenger}
 
 org:
-  name: Křesťanské centrum Přeštice   # TODO
-  facts:                              # rendered generically as a definition list
-    - {label: Adresa, value: "Ulice 1, 334 01 Přeštice"}
-    - {label: IČO, value: "00000000"}
-    - {label: Datová schránka, value: abcdefg}
-    - {label: Bankovní účet, value: "000000000/0000"}
+  name: Centrum Jana Amose Komenského
+  facts:   # empty value = row is skipped
+    - {label: Provozovatel, value: Farní sbor ČCE v Přešticích}
+    - {label: Adresa, value: "Rebcova 557, 334 01 Přeštice"}
+    - {label: IČO, value: "48333123"}
+    - {label: Datová schránka, value: ""}   # TODO
+    - {label: Bankovní účet, value: "2700094457/2010"}
+    - {label: Telefon sboru, value: "+420 776 116 899"}
+    - {label: E-mail sboru, value: prestice@evangnet.cz}
 
 footer:
-  copyright: "© {year} Křesťanské centrum Přeštice"   # {year} is replaced at build
+  copyright: "© 2022 – {year} kcentrum.eu"
   links:
-    - {label: Evangnet, url: "https://evangnet.cz"}
-    - {label: Facebook, url: "https://facebook.com/"}
+    - {label: ČCE, url: "https://www.e-cirkev.cz"}
+    - {label: Evangelický portál, url: "https://www.evangnet.cz"}
+    - {label: Abeceda víry, url: "https://www.vira.cz"}
+    - {label: "Kdo je Ježíš?", url: "http://www.whoisjesus-really.com/czech/whois.htm"}
+    - {label: Svědectví o Ježíši, url: "http://www.znateho.cz"}
+    - {label: Farní sbor Merklín, url: "https://merklin.evangnet.cz"}

@@ -1,0 +1,10 @@
+{{ with hugo.Data.consent }}{{ if .ga_id }}
+<div id="consent" class="consent" role="region" aria-label="Cookies" data-ga="{{ .ga_id }}" hidden>
+  <p>{{ .text }} <a href="{{ .more_url }}">{{ .more_label }}</a></p>
+  <div class="consent__actions">
+    <button type="button" class="btn btn--ghost" data-consent="denied">{{ .reject }}</button>
+    <button type="button" class="btn" data-consent="granted">{{ .accept }}</button>
+  </div>
+</div>
+{{ with resources.Get "js/consent.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
+{{ end }}{{ end }}

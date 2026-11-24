@@ -1,16 +1,15 @@
 baseURL: https://kcentrum.eu/
-languageCode: cs
+locale: cs
 defaultContentLanguage: cs
-title: Křesťanské centrum Přeštice   # TODO: real name
-disableKinds: [taxonomy, term, RSS]
+title: Komenského centrum v Přešticích
+disableKinds: [taxonomy, term]
 minify: {minifyOutput: true}
 params:
-  description: TODO krátký popis webu pro vyhledávače
+  description: Výstavy, přednášky, koncerty, práce s dětmi, péče o seniory, tanec, bohoslužby. Místo, kde se slova naplňují v činech.
 mediaTypes:
-  text/x-redirects: {suffixes: [""]}
   text/x-nginx: {suffixes: [conf]}
 outputFormats:
-  Redirects: {baseName: _redirects, mediaType: text/x-redirects, isPlainText: true, notAlternative: true}
-  Nginx: {baseName: redirects, mediaType: text/x-nginx, isPlainText: true, notAlternative: true}
+  nginx: {baseName: redirects, mediaType: text/x-nginx, isPlainText: true, notAlternative: true}
 outputs:
-  home: [HTML, Redirects, Nginx]
+  home: [html, nginx]
+  section: [html]

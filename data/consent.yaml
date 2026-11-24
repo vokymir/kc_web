@@ -1,0 +1,9 @@
+# Google Analytics 4 measurement ID (G-XXXXXXXXXX).
+# Leave empty = no cookie banner and no analytics at all.
+ga_id: "G-XXXXXXXXXX"
+text: Ukládáme jen cookie s vaší volbou a – když dovolíte – měříme návštěvnost přes Google Analytics.
+more_label: Podrobnosti
+more_url: /cookies/
+accept: Povolit
+reject: Odmítnout
+manage: Nastavení cookies   # link in footer to change the choice

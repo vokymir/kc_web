@@ -1,0 +1,9 @@
+<header class="header"><div class="container header__inner">
+  <a class="header__brand" href="/">
+    {{ partial "image.html" (dict "src" hugo.Data.site.logo "alt" "" "width" 80 "class" "header__logo" "eager" true) }}
+    <span>{{ site.Title }}</span>
+  </a>
+  <nav class="nav" aria-label="Hlavní"><ul>
+    {{ range hugo.Data.site.nav }}<li><a href="{{ .href }}">{{ .label }}</a></li>{{ end }}
+  </ul></nav>
+</div></header>

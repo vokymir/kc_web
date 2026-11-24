@@ -1,9 +1,18 @@
 title: Kontakt
-people_title: Kontaktní osoby
+people_title: Kontaktní osoba
 people:
-  - {role: Pastor, name: Jan Novák, phone: "+420 123 456 789", email: pastor@kcentrum.eu}
-  - {role: Mateřské centrum, name: Jana Nováková, phone: "+420 123 456 780", email: mc@kcentrum.eu}
-links:                      # same format as services' links
-  - {type: fb, url: "https://facebook.com/"}
-  - {type: yt, url: "https://youtube.com/"}
-video: {url: "https://www.youtube-nocookie.com/embed/TODO", title: Video o nás}
+  - {role: kurátor sboru, name: Radim Škaloud, phone: "+420 608 703 331", email: kcentrum@kcentrum.eu}
+links_title: Najdete nás také na
+links:        # same {type,url,label?} format as services
+  - {type: fb, url: "https://www.facebook.com/CentrumJanaAmoseKomenskeho"}
+  - {type: ig, url: "https://www.instagram.com/komenskehocentrum/"}
+  - {type: yt, url: "https://www.youtube.com/channel/UCPoRdlFsCPYOdnCI506n68A"}
+  - {type: msg, url: "https://www.messenger.com/t/315220271903044"}
+donate:
+  title: Chcete nás podpořit?
+  account: "2700094457/2010"
+  image: qr-platba.svg     # orig: https://kcentrum.eu/wp-content/uploads/2022/08/qr-platba-z-webu-Kcentra.jpg
+  alt: QR kód pro platbu
+video:
+  title: Bohoslužby živě
+  url: "https://www.youtube-nocookie.com/embed/live_stream?channel=UCPoRdlFsCPYOdnCI506n68A"
