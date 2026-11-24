@@ -2,7 +2,7 @@
   <div class="container">
     <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-primary" href="/">
       {{ partial "image.html" (dict "src" hugo.Data.site.logo "alt" "" "width" 80 "eager" true) }}
-      <span>{{ site.Title }}</span>
+      <span class="lh-sm">{{ hugo.Data.site.brand }}</span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="{{ hugo.Data.site.nav_label }}">
       <span class="navbar-toggler-icon"></span>

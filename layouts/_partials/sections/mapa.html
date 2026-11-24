@@ -4,3 +4,9 @@
   <div class="col-lg-6">{{ partial "embed.html" .map }}</div>
   <div class="col-lg-6">{{ partial "embed.html" .vr }}</div>
 </div>
+{{ with .live }}
+<div class="row g-4 align-items-center mt-4">
+  <div class="col-lg-6"><h3>{{ .title }}</h3><p>{{ .text }}</p></div>
+  <div class="col-lg-6">{{ partial "embed.html" .embed }}</div>
+</div>
+{{ end }}

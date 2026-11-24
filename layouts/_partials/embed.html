@@ -1,12 +1,17 @@
-{{/* Context: {url, title, provider, ratio?}. Third-party iframe is created by consent.js only after opt-in. */}}
+{{/* Context: {url, title, provider, open_url?, ratio?, ratio_narrow?, mode?, mode_narrow?}.
+     The third-party iframe is created by consent.js only after opt-in. "narrow" = below 768px. */}}
 {{ $c := hugo.Data.consent }}
-<div data-embed data-src="{{ .url }}" data-title="{{ .title }}" data-ratio="{{ .ratio | default "16x9" }}">
+<div data-embed data-title="{{ .title }}"
+     data-src="{{ .url }}{{ with .mode }}&mode={{ . }}{{ end }}"
+     {{ with .mode_narrow }}data-src-narrow="{{ $.url }}&mode={{ . }}"{{ end }}
+     data-ratio="{{ .ratio | default "16/9" }}"
+     {{ with .ratio_narrow }}data-ratio-narrow="{{ . }}"{{ end }}>
   <div class="card card-body text-center bg-body-secondary border-0" data-embed-gate>
     <h3 class="h6">{{ .title }}</h3>
     <p class="small mb-3">{{ replace $c.embed_text "{provider}" .provider }}</p>
     <div class="d-flex flex-wrap justify-content-center gap-2">
       <button type="button" class="btn btn-primary btn-sm d-none" data-consent-embeds>{{ $c.embed_accept }}</button>
-      <a class="btn btn-outline-primary btn-sm" href="{{ .url }}" target="_blank" rel="noopener">{{ $c.embed_open }}</a>
+      <a class="btn btn-outline-primary btn-sm" href="{{ .open_url | default .url }}" target="_blank" rel="noopener">{{ $c.embed_open }}</a>
     </div>
   </div>
 </div>

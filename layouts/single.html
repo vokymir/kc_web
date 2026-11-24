@@ -1,3 +1,7 @@
 {{ define "main" }}
-<div class="container py-5 prose"><h1>{{ .Title }}</h1>{{ .Content }}</div>
+<div class="container py-5">
+  <div class="prose"><h1>{{ .Title }}</h1>{{ .Content }}</div>
+  {{ with .Params.embed }}<div class="mt-4 narrow">{{ partial "embed.html" . }}</div>{{ end }}
+  {{ with .Params.links }}<div class="mt-4">{{ partial "links.html" . }}</div>{{ end }}
+</div>
 {{ end }}

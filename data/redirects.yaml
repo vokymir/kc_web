@@ -5,7 +5,6 @@ kcentrum:               # old kcentrum.eu paths -> new anchors
   - {from: /co-nas-bavi, to: "/#sluzby"}
   - {from: /kalendar, to: "/#kalendar"}
   - {from: /kontakt, to: "/#kontakt"}
-  - {from: /kurz, to: "/#kurz"}
   - {from: /youtube, to: "https://www.youtube.com/kcentrum"}
 evangnet:               # old prestice.evangnet.cz/?page_id=N
   - {page_id: 135, to: "https://kcentrum.eu/#sbor"}

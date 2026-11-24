@@ -13,7 +13,3 @@ donate:
   account: "2700094457/2010"
   image: qr-platba.svg     # orig: https://kcentrum.eu/wp-content/uploads/2022/08/qr-platba-z-webu-Kcentra.jpg
   alt: QR kód pro platbu
-video:
-  title: Bohoslužby živě
-  provider: YouTube
-  url: "https://www.youtube-nocookie.com/embed/live_stream?channel=UCPoRdlFsCPYOdnCI506n68A"

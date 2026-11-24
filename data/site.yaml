@@ -1,3 +1,4 @@
+brand: Komenského centrum   # short name in the header (long name stays in hero + <title>)
 nav_label: Menu
 logo: logo.svg
 nav:
@@ -25,6 +26,7 @@ org:
 footer:
   copyright: "© 2022 – {year} kcentrum.eu"
   links:
+    - {label: Kurz základů křesťanství, url: /kurz/}
     - {label: ČCE, url: "https://www.e-cirkev.cz"}
     - {label: Evangelický portál, url: "https://www.evangnet.cz"}
     - {label: Abeceda víry, url: "https://www.vira.cz"}

@@ -5,8 +5,8 @@
   <div class="col-lg-6">
     <h3 class="h5">{{ .regular_title }}</h3>
     <dl class="row mb-0">{{ range .regular }}
-      <dt class="col-4 col-xl-3">{{ .day }}</dt>
-      <dd class="col-8 col-xl-9">{{ range .items }}<div>{{ with .time }}<strong>{{ . }}</strong> {{ end }}{{ .text }}</div>{{ end }}</dd>
+      <dt class="col-sm-4 col-xl-3 small text-uppercase text-body-secondary">{{ .day }}</dt>
+      <dd class="col-sm-8 col-xl-9 mb-3 mb-sm-2">{{ range .items }}<div>{{ with .time }}<strong>{{ . }}</strong> {{ end }}{{ .text }}</div>{{ end }}</dd>
     {{ end }}</dl>
   </div>
   <div class="col-lg-6">

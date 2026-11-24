@@ -12,15 +12,43 @@
   --bs-link-color-rgb:29,78,137;--bs-link-hover-color-rgb:22,59,105;
   --bs-body-font-family:Ubuntu,system-ui,sans-serif;
   --bs-heading-color:var(--kc-primary);
+
+  /* Fluid scale: every spacing in the site comes from these four. */
+  --space-1:clamp(.5rem,1.5vw,.75rem);
+  --space-2:clamp(1rem,3vw,1.5rem);
+  --space-3:clamp(1.5rem,4.5vw,2.5rem);
+  --space-4:clamp(2.5rem,7vw,4.5rem);
 }
+html{font-size:clamp(1rem,.94rem + .3vw,1.125rem);scroll-padding-top:4.5rem}
+body{overflow-wrap:break-word;overflow-x:clip} /* clip = safety net, causes are fixed individually */
+img,svg,iframe,video{max-width:100%}
+h1,h2,h3{hyphens:auto}
+.lead{font-size:clamp(1.05rem,1rem + .3vw,1.25rem)}
+
+/* Bootstrap's fixed spacing -> fluid. Container padding and row gutters MUST share one value, or rows poke out. */
+.container,.row{--bs-gutter-x:var(--space-2)}
+.container{max-width:72rem}
+.g-4{--bs-gutter-x:var(--space-2);--bs-gutter-y:var(--space-2)}
+.py-5{padding-block:var(--space-4)!important}
+.pt-4{padding-top:var(--space-3)!important}
+.mt-4{margin-top:var(--space-3)!important}
+.mb-4{margin-bottom:var(--space-3)!important}
+.mt-5{margin-top:var(--space-4)!important}
+.gap-4{gap:var(--space-2)!important}
+.card{--bs-card-spacer-y:var(--space-2);--bs-card-spacer-x:var(--space-2)}
+
+/* buttons use brand colours */
 .btn-primary{--bs-btn-bg:var(--kc-primary);--bs-btn-border-color:var(--kc-primary);--bs-btn-hover-bg:#163b69;--bs-btn-hover-border-color:#163b69;--bs-btn-active-bg:#163b69;--bs-btn-active-border-color:#163b69}
 .btn-outline-primary{--bs-btn-color:var(--kc-primary);--bs-btn-border-color:var(--kc-primary);--bs-btn-hover-bg:var(--kc-primary);--bs-btn-hover-border-color:var(--kc-primary);--bs-btn-active-bg:var(--kc-primary);--bs-btn-active-border-color:var(--kc-primary)}
 .btn-warning{--bs-btn-bg:var(--kc-secondary);--bs-btn-border-color:var(--kc-secondary);--bs-btn-hover-bg:#d9a504;--bs-btn-hover-border-color:#d9a504}
 
-/* the few things Bootstrap has no class for */
-html{scroll-padding-top:5rem}
-.navbar-brand img{width:2.5rem;height:2.5rem;object-fit:contain}
+/* things Bootstrap has no class for */
+.navbar-brand{min-width:0;margin-right:0;white-space:normal;font-size:clamp(1rem,.85rem + 1.6vw,1.25rem)}
+.navbar-brand img{width:2.25rem;height:2.25rem;object-fit:contain;flex:none}
 .hero-overlay{background:linear-gradient(90deg,rgb(0 0 0/.65),rgb(0 0 0/.1))}
 .card-img-top{height:auto;aspect-ratio:3/2;object-fit:cover}
 .prose{max-width:65ch}
+.narrow{max-width:50rem}
+.donate{max-width:40rem}
+.donate-qr{width:clamp(6rem,30vw,9rem);height:auto;flex:none}
 .consent{max-height:85vh;overflow-y:auto}

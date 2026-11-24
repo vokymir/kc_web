@@ -45,19 +45,31 @@ if (box) {
       }));
   };
 
+  // Embeds may have a "narrow" variant (< 768px), e.g. calendar: month on desktop, agenda on phones.
+  const narrow = matchMedia("(max-width: 767.98px)");
+  const pick = (w, k) => (narrow.matches && w.dataset[k + "Narrow"]) || w.dataset[k];
+  const paint = (w) => {
+    const wrap = $(".ratio", w);
+    if (!wrap) return;
+    const [x, y] = pick(w, "ratio").split("/").map(Number);
+    wrap.style.setProperty("--bs-aspect-ratio", (y / x) * 100 + "%");
+    const f = $("iframe", wrap), src = pick(w, "src");
+    if (f.getAttribute("src") !== src) f.src = src;
+  };
   const setEmbeds = (on) => $$("[data-embed]").forEach((w) => {
     const gate = $("[data-embed-gate]", w), live = $(".ratio", w);
     if (on && !live) {
       const wrap = document.createElement("div");
-      wrap.className = `ratio ratio-${w.dataset.ratio}`;
+      wrap.className = "ratio";
       const f = document.createElement("iframe");
-      Object.assign(f, { src: w.dataset.src, title: w.dataset.title, loading: "lazy", allowFullscreen: true, referrerPolicy: "no-referrer-when-downgrade" });
+      Object.assign(f, { title: w.dataset.title, loading: "lazy", allowFullscreen: true, referrerPolicy: "no-referrer-when-downgrade" });
       f.style.border = "0";
-      wrap.append(f); w.append(wrap); gate.classList.add("d-none");
+      wrap.append(f); w.append(wrap); paint(w); gate.classList.add("d-none");
     } else if (!on && live) {
       live.remove(); gate.classList.remove("d-none");
     }
   });
+  narrow.addEventListener("change", () => $$("[data-embed]").forEach(paint));
 
   const apply = (c) => {
     c.analytics ? loadGA() : purgeGA();
