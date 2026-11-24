@@ -1,13 +1,32 @@
 # Source of redirects.conf (nginx). Hash anchors can't be done by Hugo aliases.
-kcentrum:               # old kcentrum.eu paths -> new anchors
+# Anything not listed ends on the 404 page (kcentrum.eu) or the home page (evangnet).
+kcentrum:               # old kcentrum.eu paths
   - {from: /kdo-jsme, to: "/#kdo-jsme"}
   - {from: /co-delame, to: "/#sluzby"}
   - {from: /co-nas-bavi, to: "/#sluzby"}
   - {from: /kalendar, to: "/#kalendar"}
   - {from: /kontakt, to: "/#kontakt"}
   - {from: /youtube, to: "https://www.youtube.com/kcentrum"}
+  - {from: /fotogalerie, to: "/"}                    # gallery content is gone
+  - {from: /modlime-se-za-vas, to: "/#kontakt"}      # prayer page: contact is the closest
+  - {from: /zasady-cookies-eu, to: "/cookies/"}
+  - {from: /kategorie/ks, to: "/#sbor"}
+  - {from: /kategorie/mc, to: "/#mc"}
+  - {from: /kategorie/rr, to: "/#rr"}
+  - {from: /kategorie/sk, to: "/#stacionar"}
+  - {from: /kategorie/pms, to: "/#prednasky"}
+  - {from: /kategorie/v, to: "/#galerie"}
+  - {from: /kategorie/akce, to: "/#kalendar"}
+  - {from: /kategorie/p, to: "/#sluzby"}             # Plamínek no longer exists
 evangnet:               # old prestice.evangnet.cz/?page_id=N
   - {page_id: 135, to: "https://kcentrum.eu/#sbor"}
+  - {page_id: 976, to: "https://kcentrum.eu/#sbor"}
   - {page_id: 909, to: "https://kcentrum.eu/#kdo-jsme"}
-  - {page_id: 9,   to: "https://kcentrum.eu/#kontakt"}
+  - {page_id: 52, to: "https://kcentrum.eu/#kdo-jsme"}
+  - {page_id: 9, to: "https://kcentrum.eu/#kontakt"}
+  - {page_id: 913, to: "https://kcentrum.eu/#sluzby"}
+  - {page_id: 915, to: "https://kcentrum.eu/#rr"}
+  - {page_id: 917, to: "https://kcentrum.eu/#sluzby"}
+  - {page_id: 2, to: "https://kcentrum.eu/#mc"}
+  - {page_id: 1533, to: "https://kcentrum.eu/"}
   - {page_id: 2921, to: "https://kcentrum.eu/dotace/"}

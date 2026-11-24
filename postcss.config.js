@@ -11,7 +11,7 @@ module.exports = {
         return [...s.tags, ...s.classes, ...s.ids];
       },
       // classes added by JS at runtime (not present in rendered HTML)
-      safelist: { standard: ["show", "collapsing", "collapsed", "collapse", "d-none", /^ratio/] },
+      safelist: { standard: ["show", "collapsing", "collapsed", "collapse", "d-none", /^(ratio|embed-)/, "iframe"] },
     })] : []),
   ],
 };

@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-md bg-body sticky-top border-bottom">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-primary" href="/">
-      {{ partial "image.html" (dict "src" hugo.Data.site.logo "alt" "" "width" 80 "eager" true) }}
+      {{ partial "image.html" (dict "src" hugo.Data.site.logo "alt" "" "width" 40 "sizes" "40px" "eager" true) }}
       <span class="lh-sm">{{ hugo.Data.site.brand }}</span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="{{ hugo.Data.site.nav_label }}">

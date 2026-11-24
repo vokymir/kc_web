@@ -20,7 +20,7 @@
     <div class="card card-body mx-auto donate">
       <div class="d-flex flex-column flex-md-row align-items-center justify-content-center gap-4 text-center text-md-start">
         <div><h3 class="h5">{{ .title }}</h3><p class="mb-0">{{ .account }}</p></div>
-        {{ partial "image.html" (dict "src" .image "alt" .alt "width" 160 "class" "donate-qr") }}
+        {{ partial "image.html" (dict "src" .image "alt" .alt "width" 144 "sizes" "9rem" "class" "donate-qr") }}
       </div>
     </div>
   </div>

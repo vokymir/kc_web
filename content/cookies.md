@@ -6,8 +6,8 @@ Bez vašeho souhlasu web ukládá jen jedno cookie a nenavazuje spojení s žád
 
 | Cookie | Účel | Platnost | Souhlas |
 |---|---|---|---|
-| kc_consent | uložení vaší volby | 12 měsíců | není třeba (nezbytné) |
-| _ga, _ga_* | Google Analytics, statistika návštěvnosti | až 24 měsíců | **Analytika** |
+| `kc_consent` | uložení vaší volby | 12 měsíců | není třeba (nezbytné) |
+| `_ga`, `_ga_*` | Google Analytics, statistika návštěvnosti | až 24 měsíců | **Analytika** |
 
 **Vložený obsah** (kalendář Google, YouTube, Mapy.cz, virtuální prohlídka CloudPano) se načte až po vašem souhlasu nebo kliknutí na „Načíst obsah“. Poté může jeho poskytovatel ukládat vlastní cookies podle svých pravidel. Bez souhlasu můžete obsah otevřít přímo u poskytovatele.
 

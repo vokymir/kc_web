@@ -3,6 +3,7 @@
   <div class="container">
     <ul class="list-inline mb-2">{{ range .links }}<li class="list-inline-item me-3"><a class="link-warning" href="{{ .url }}" rel="noopener">{{ .label }}</a></li>{{ end }}</ul>
     <p class="mb-0">{{ replace .copyright "{year}" (now.Format "2006") }} ·
+      {{ hugo.Data.site.webmaster.label }}: <a class="link-light" href="mailto:{{ hugo.Data.site.webmaster.email }}">{{ hugo.Data.site.webmaster.email }}</a> ·
       <button type="button" class="btn btn-link btn-sm p-0 align-baseline link-light" data-consent-open>{{ hugo.Data.consent.manage }}</button></p>
   </div>
 </footer>

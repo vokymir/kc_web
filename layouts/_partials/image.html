@@ -1,12 +1,14 @@
-{{/* Context: {src, alt, width, class?, eager?}. src lives in assets/images. */}}
+{{/* Context: {src, alt, width, sizes?, class?, eager?}. src lives in assets/images.
+     width = widest displayed size in CSS px. Builds webp at 0.5x, 1x, 2x (never above the original) as srcset. */}}
 {{ $img := resources.Get (printf "images/%s" .src) }}
 {{ if not $img }}{{ errorf "image not found: assets/images/%s" .src }}{{ end }}
 {{ $alt := .alt | default "" }}{{ $loading := cond (.eager | default false) "eager" "lazy" }}
 {{ if eq $img.MediaType.SubType "svg" }}
 <img class="{{ .class }}" src="{{ $img.RelPermalink }}" alt="{{ $alt }}" loading="{{ $loading }}">
 {{ else }}
-{{ $w := int (math.Min (float .width) (float $img.Width)) }}
-{{ $a := $img.Resize (printf "%dx webp q80" $w) }}
-{{ $b := $img.Resize (printf "%dx webp q80" (int (math.Min (mul $w 2.0) (float $img.Width)))) }}
-<img class="{{ .class }}" src="{{ $a.RelPermalink }}" srcset="{{ $a.RelPermalink }} {{ $a.Width }}w, {{ $b.RelPermalink }} {{ $b.Width }}w" sizes="(min-width:60rem) {{ $w }}px, 100vw" width="{{ $a.Width }}" height="{{ $a.Height }}" alt="{{ $alt }}" loading="{{ $loading }}">
+{{ $widths := slice }}
+{{ range slice 0.5 1.0 2.0 }}{{ $widths = append (int (math.Min (mul (float $.width) .) (float $img.Width))) $widths }}{{ end }}
+{{ $widths = uniq $widths }}
+{{ $main := $img.Resize (printf "%dx webp q80" (int (math.Min (float .width) (float $img.Width)))) }}
+<img class="{{ .class }}" src="{{ $main.RelPermalink }}" srcset="{{ range $i, $w := $widths }}{{ with $img.Resize (printf "%dx webp q80" $w) }}{{ if $i }}, {{ end }}{{ .RelPermalink }} {{ .Width }}w{{ end }}{{ end }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $main.Width }}" height="{{ $main.Height }}" alt="{{ $alt }}" loading="{{ $loading }}">
 {{ end }}

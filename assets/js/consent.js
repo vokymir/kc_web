@@ -54,16 +54,18 @@ if (box) {
     const [x, y] = pick(w, "ratio").split("/").map(Number);
     wrap.style.setProperty("--bs-aspect-ratio", (y / x) * 100 + "%");
     const f = $("iframe", wrap), src = pick(w, "src");
-    if (f.getAttribute("src") !== src) f.src = src;
+    if (f.getAttribute("src") !== src) { wrap.classList.remove("embed-loaded"); f.src = src; }
   };
   const setEmbeds = (on) => $$("[data-embed]").forEach((w) => {
     const gate = $("[data-embed-gate]", w), live = $(".ratio", w);
     if (on && !live) {
       const wrap = document.createElement("div");
-      wrap.className = "ratio";
+      wrap.className = "ratio embed-live";
+      wrap.dataset.loading = w.dataset.loading || "";
       const f = document.createElement("iframe");
       Object.assign(f, { title: w.dataset.title, loading: "lazy", allowFullscreen: true, referrerPolicy: "no-referrer-when-downgrade" });
       f.style.border = "0";
+      f.addEventListener("load", () => wrap.classList.add("embed-loaded"));
       wrap.append(f); w.append(wrap); paint(w); gate.classList.add("d-none");
     } else if (!on && live) {
       live.remove(); gate.classList.remove("d-none");

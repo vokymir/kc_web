@@ -4,7 +4,7 @@
 {{ range (site.GetPage "sluzby").Pages.ByWeight }}
   <div class="col" id="{{ path.Base .Path }}">
     <article class="card h-100">
-      {{ partial "image.html" (dict "src" .Params.image "alt" .Params.alt "width" 600 "class" "card-img-top") }}
+      {{ partial "image.html" (dict "src" .Params.image "alt" .Params.alt "width" 400 "sizes" "(min-width: 1200px) 300px, (min-width: 992px) 340px, (min-width: 576px) 45vw, 100vw" "class" "card-img-top") }}
       <div class="card-body d-flex flex-column">
         <h3 class="card-title h5">{{ .Title }}</h3>
         <div class="card-text mb-3">{{ .Content }}</div>

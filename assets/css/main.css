@@ -52,3 +52,9 @@ h1,h2,h3{hyphens:auto}
 .donate{max-width:40rem}
 .donate-qr{width:clamp(6rem,30vw,9rem);height:auto;flex:none}
 .consent{max-height:85vh;overflow-y:auto}
+
+/* embed placeholder: grey box with text, iframe fades in once loaded */
+.embed-live{background:var(--bs-secondary-bg);border-radius:var(--bs-border-radius);overflow:hidden;isolation:isolate}
+.embed-live::after{content:attr(data-loading);position:absolute;inset:0;z-index:-1;display:grid;place-items:center;color:var(--bs-secondary-color)}
+.embed-live iframe{opacity:0;transition:opacity .3s}
+.embed-loaded iframe{opacity:1}

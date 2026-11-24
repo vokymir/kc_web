@@ -19,3 +19,6 @@ If a class is added by JS at runtime, add it to `safelist` in `postcss.config.js
 Consent: only cookie `kc_consent` before opt-in. Google Analytics and all third-party iframes load after opt-in
 (banner: Reject all / Accept all / Settings, equal prominence; withdrawal via footer link removes `_ga*` and iframes).
 New third-party embed = use partial `embed.html` (never a raw iframe).
+
+nginx: serve the generated 404 page with `error_page 404 /404.html;` and `include` `public/redirects.conf` parts (see comments in it).
+Images: put originals (≤ ~3000 px wide is plenty) into `assets/images/`; Hugo converts to webp + srcset at build.

@@ -3,7 +3,7 @@
   <div class="prose"><h1>{{ .Title }}</h1>{{ .Content }}</div>
   {{ range .Pages.ByDate.Reverse }}
   <article class="prose border-top border-4 border-secondary pt-4 mt-5" id="{{ path.Base .Path }}">
-    {{ with .Params.banner }}{{ partial "image.html" (dict "src" . "alt" $.Params.banner_alt "width" 1200 "class" "img-fluid rounded mb-3") }}{{ end }}
+    {{ with .Params.banner }}{{ partial "image.html" (dict "src" . "alt" $.Params.banner_alt "width" 700 "sizes" "(min-width: 768px) 700px, 100vw" "class" "img-fluid rounded mb-3") }}{{ end }}
     <h2>{{ .Title }}</h2>
     {{ .Content }}
   </article>

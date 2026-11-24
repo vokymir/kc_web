@@ -1,3 +1,4 @@
+webmaster: {label: Správce webu, email: webmaster@kcentrum.eu}   # TODO real address
 brand: Komenského centrum   # short name in the header (long name stays in hero + <title>)
 nav_label: Menu
 logo: logo.svg
@@ -33,3 +34,8 @@ footer:
     - {label: "Kdo je Ježíš?", url: "http://www.whoisjesus-really.com/czech/whois.htm"}
     - {label: Svědectví o Ježíši, url: "http://www.znateho.cz"}
     - {label: Farní sbor Merklín, url: "https://merklin.evangnet.cz"}
+
+notfound:
+  title: Stránka nenalezena
+  text: Omlouváme se, odkaz, který jste otevřeli, už neexistuje nebo byl přesunut. Zkuste začít na hlavní stránce.
+  button: Zobrazit hlavní stránku
