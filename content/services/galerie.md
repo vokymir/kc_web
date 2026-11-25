@@ -1,6 +1,6 @@
 ---
 title: Galerie J. A. Komenského
-weight: 7
+weight: 6
 image: galerie.svg   # orig: https://kcentrum.eu/wp-content/uploads/2022/05/vystavy-v-kcentru-1024x680.jpg
 alt: Výstava v sále centra
 ---

@@ -1,0 +1,8 @@
+{{ define "main" }}
+<div class="container py-5 text-center" data-pagefind-ignore>
+  <p class="display-1 fw-bold text-primary mb-0" aria-hidden="true">404</p>
+  <h1 class="h2">{{ .Title }}</h1>
+  <div class="lead mx-auto prose">{{ .Content }}</div>
+  <a class="btn btn-primary" href="/">{{ .Params.button }}</a>
+</div>
+{{ end }}

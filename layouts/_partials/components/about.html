@@ -1,0 +1,4 @@
+<div class="row g-4 align-items-center">
+  <div class="col-md-6 prose"><h2 id="{{ .Params.id }}-heading">{{ .Title }}</h2>{{ .Content }}</div>
+  <div class="col-md-6">{{ partial "image.html" (dict "src" .Params.image "alt" .Params.alt "width" 560 "sizes" "(min-width: 768px) 560px, 100vw" "class" "img-fluid rounded w-100") }}</div>
+</div>

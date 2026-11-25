@@ -1,32 +1,10 @@
 {{ with hugo.Data.consent }}
-<div id="consent" class="consent fixed-bottom bg-dark text-white shadow d-none" role="region" aria-label="{{ .title }}" data-ga="{{ .ga_id }}" data-days="{{ .days }}">
-  <div class="container py-2 small">
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-      <p class="mb-0">{{ .text }} <a class="link-warning" href="{{ .more_url }}">{{ .more_label }}</a></p>
-      <div class="d-flex flex-wrap gap-2">
-        <button type="button" class="btn btn-light btn-sm" data-consent="none">{{ .reject_all }}</button>
-        <button type="button" class="btn btn-light btn-sm" data-consent="all">{{ .accept_all }}</button>
-        <button type="button" class="btn btn-outline-light btn-sm" data-bs-toggle="collapse" data-bs-target="#consent-settings" aria-expanded="false" aria-controls="consent-settings">{{ .settings }}</button>
-      </div>
-    </div>
-    <div class="collapse" id="consent-settings">
-      <div class="pt-3 pb-1">
-        <div class="form-check form-switch mb-2">
-          <input class="form-check-input" type="checkbox" role="switch" id="consent-necessary" checked disabled>
-          <label class="form-check-label" for="consent-necessary"><strong>{{ .categories.necessary.label }}</strong> – {{ .categories.necessary.text }}</label>
-        </div>
-        {{ if .ga_id }}
-        <div class="form-check form-switch mb-2">
-          <input class="form-check-input" type="checkbox" role="switch" id="consent-analytics">
-          <label class="form-check-label" for="consent-analytics"><strong>{{ .categories.analytics.label }}</strong> – {{ .categories.analytics.text }}</label>
-        </div>
-        {{ end }}
-        <div class="form-check form-switch mb-3">
-          <input class="form-check-input" type="checkbox" role="switch" id="consent-embeds">
-          <label class="form-check-label" for="consent-embeds"><strong>{{ .categories.embeds.label }}</strong> – {{ .categories.embeds.text }}</label>
-        </div>
-        <button type="button" class="btn btn-warning btn-sm" data-consent="save">{{ .save }}</button>
-      </div>
+<div id="consent" class="consent fixed-bottom bg-dark text-white shadow d-none" role="region" aria-label="{{ .title }}" tabindex="-1" data-days="{{ .days }}">
+  <div class="container py-2 small d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <p class="mb-0">{{ .text }} <a class="link-warning" href="{{ .more_url }}">{{ .more_label }}</a></p>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-light btn-sm" data-consent="none">{{ .reject }}</button>
+      <button type="button" class="btn btn-light btn-sm" data-consent="all">{{ .accept }}</button>
     </div>
   </div>
 </div>

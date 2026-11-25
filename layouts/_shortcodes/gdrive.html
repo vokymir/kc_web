@@ -1,0 +1,15 @@
+{{- /* {{< gdrive folder="ID" view="list|grid" >}}  {{< gdrive file="ID" >}}  {{< gdrive doc="ID" kind="document|spreadsheets|presentation" >}}
+       Optional: title="", ratio="4/3". Loads only after consent (see partial embed.html). */ -}}
+{{- $title := .Get "title" | default "Soubory na Google Disku" -}}
+{{- $ratio := .Get "ratio" | default "4/3" -}}
+{{- with .Get "folder" -}}
+  {{- partial "embed.html" (dict "url" (printf "https://drive.google.com/embeddedfolderview?id=%s#%s" . ($.Get "view" | default "list")) "open_url" (printf "https://drive.google.com/drive/folders/%s" .) "title" $title "provider" "Google Disk" "ratio" $ratio) -}}
+{{- else with .Get "file" -}}
+  {{- partial "embed.html" (dict "url" (printf "https://drive.google.com/file/d/%s/preview" .) "open_url" (printf "https://drive.google.com/file/d/%s/view" .) "title" $title "provider" "Google Disk" "ratio" $ratio) -}}
+{{- else with .Get "doc" -}}
+  {{- $kind := $.Get "kind" | default "document" -}}
+  {{- $suffix := cond (eq $kind "presentation") "embed" "preview" -}}
+  {{- partial "embed.html" (dict "url" (printf "https://docs.google.com/%s/d/%s/%s" $kind . $suffix) "open_url" (printf "https://docs.google.com/%s/d/%s/edit" $kind .) "title" $title "provider" "Google Disk" "ratio" $ratio) -}}
+{{- else -}}
+  {{- errorf "gdrive shortcode needs folder=, file= or doc=" -}}
+{{- end -}}

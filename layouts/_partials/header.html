@@ -1,16 +1,18 @@
-<nav class="navbar navbar-expand-md bg-body sticky-top border-bottom">
-  <div class="container">
-    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-primary" href="/">
-      {{ partial "image.html" (dict "src" hugo.Data.site.logo "alt" "" "width" 40 "sizes" "40px" "eager" true) }}
-      <span class="lh-sm">{{ hugo.Data.site.brand }}</span>
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="{{ hugo.Data.site.nav_label }}">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="nav">
-      <ul class="navbar-nav ms-auto">
-        {{ range hugo.Data.site.nav }}<li class="nav-item"><a class="nav-link" href="{{ .href }}">{{ .label }}</a></li>{{ end }}
-      </ul>
+<header class="sticky-top bg-body border-bottom">
+  <nav class="navbar navbar-expand-md" aria-label="{{ hugo.Data.site.ui.main_nav }}">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-primary" href="/">
+        {{ partial "image.html" (dict "src" hugo.Data.site.logo "alt" "" "width" 40 "sizes" "40px" "eager" true) }}
+        <span class="lh-sm">{{ hugo.Data.site.brand }}</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="{{ hugo.Data.site.ui.menu_button }}">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          {{ range hugo.Data.menu.header }}<li class="nav-item"><a class="nav-link" href="{{ .href }}"{{ if eq .href $.RelPermalink }} aria-current="page"{{ end }}>{{ .label }}</a></li>{{ end }}
+        </ul>
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
+</header>

@@ -1,8 +1,10 @@
 {{/* Context: {src, alt, width, sizes?, class?, eager?}. src lives in assets/images.
+     alt missing -> file name without extension; alt: "" -> decorative image.
      width = widest displayed size in CSS px. Builds webp at 0.5x, 1x, 2x (never above the original) as srcset. */}}
 {{ $img := resources.Get (printf "images/%s" .src) }}
 {{ if not $img }}{{ errorf "image not found: assets/images/%s" .src }}{{ end }}
-{{ $alt := .alt | default "" }}{{ $loading := cond (.eager | default false) "eager" "lazy" }}
+{{ $alt := .alt }}{{ if eq (printf "%T" $alt) "<nil>" }}{{ $alt = strings.TrimSuffix (path.Ext .src) (path.Base .src) }}{{ end }}
+{{ $loading := cond (.eager | default false) "eager" "lazy" }}
 {{ if eq $img.MediaType.SubType "svg" }}
 <img class="{{ .class }}" src="{{ $img.RelPermalink }}" alt="{{ $alt }}" loading="{{ $loading }}">
 {{ else }}

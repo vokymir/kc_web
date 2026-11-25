@@ -1,0 +1,11 @@
+{{ define "head" }}
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+<script src="/pagefind/pagefind-ui.js" defer></script>
+{{ with resources.Get "js/search.js" | js.Build (dict "minify" true) | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
+{{ end }}
+{{ define "main" }}
+<div class="container py-5" data-pagefind-ignore>
+  <div class="prose mb-4"><h1>{{ .Title }}</h1>{{ .Content }}</div>
+  <div id="search" data-fallback="{{ hugo.Data.site.ui.search_unavailable }}"></div>
+</div>
+{{ end }}

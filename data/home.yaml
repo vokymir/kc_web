@@ -1,9 +1,0 @@
-# Page structure. name = partial in layouts/_partials/sections/ = data/sections/<name>.yaml = #anchor.
-# class = Bootstrap utility classes of the <section> wrapper (backgrounds, spacing).
-sections:
-  - {name: hero,     class: "position-relative text-white bg-primary"}
-  - {name: kdo-jsme, class: "py-5"}
-  - {name: sluzby,   class: "py-5 bg-body-tertiary"}
-  - {name: kalendar, class: "py-5"}
-  - {name: kontakt,  class: "py-5 bg-body-tertiary"}
-  - {name: mapa,     class: "py-5"}

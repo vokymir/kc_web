@@ -20,7 +20,8 @@
   --space-4:clamp(2.5rem,7vw,4.5rem);
 }
 html{font-size:clamp(1rem,.94rem + .3vw,1.125rem);scroll-padding-top:4.5rem}
-body{overflow-wrap:break-word;overflow-x:clip} /* clip = safety net, causes are fixed individually */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;overflow-wrap:break-word;overflow-x:clip}
+main{flex:1 0 auto} /* short pages: footer stays at the bottom */ /* clip = safety net, causes are fixed individually */
 img,svg,iframe,video{max-width:100%}
 h1,h2,h3{hyphens:auto}
 .lead{font-size:clamp(1.05rem,1rem + .3vw,1.25rem)}
@@ -58,3 +59,6 @@ h1,h2,h3{hyphens:auto}
 .embed-live::after{content:attr(data-loading);position:absolute;inset:0;z-index:-1;display:grid;place-items:center;color:var(--bs-secondary-color)}
 .embed-live iframe{opacity:0;transition:opacity .3s}
 .embed-loaded iframe{opacity:1}
+
+/* Pagefind search UI follows the brand */
+:root{--pagefind-ui-primary:var(--kc-primary);--pagefind-ui-font:Ubuntu,system-ui,sans-serif}

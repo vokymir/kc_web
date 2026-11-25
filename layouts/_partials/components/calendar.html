@@ -1,17 +1,19 @@
-<h2>{{ .title }}</h2>
-<p class="lead">{{ .text }}</p>
-{{ partial "embed.html" .embed }}
+<h2 id="{{ .Params.id }}-heading">{{ .Title }}</h2>
+<div class="lead mb-3">{{ .Content }}</div>
+{{ partial "embed.html" .Params.embed }}
 <div class="row g-4 mt-1">
   <div class="col-lg-6">
-    <h3 class="h5">{{ .regular_title }}</h3>
-    <dl class="row mb-0">{{ range .regular }}
-      <dt class="col-sm-4 col-xl-3 small text-uppercase text-body-secondary">{{ .day }}</dt>
-      <dd class="col-sm-8 col-xl-9 mb-3 mb-sm-2">{{ range .items }}<div>{{ with .time }}<strong>{{ . }}</strong> {{ end }}{{ .text }}</div>{{ end }}</dd>
+    <h3 class="h5">{{ .Params.schedule_title }}</h3>
+    <dl class="row mb-0">{{ range .Params.schedule }}
+      <dt class="col-sm-4 col-xl-3 small text-uppercase">{{ .day }}</dt>
+      <dd class="col-sm-8 col-xl-9 mb-3 mb-sm-2">{{ range .items }}
+        <div>{{ with .time }}<strong>{{ . }}</strong> {{ end }}{{ if .href }}<a href="{{ .href }}">{{ .text }}</a>{{ else }}{{ .text }}{{ end }}{{ with .note }} <span>({{ . }})</span>{{ end }}</div>
+      {{ end }}</dd>
     {{ end }}</dl>
   </div>
   <div class="col-lg-6">
     <div class="accordion" id="howto">
-      {{ range $i, $h := .howto }}
+      {{ range $i, $h := .Params.howto }}
       <div class="accordion-item">
         <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#howto-{{ $i }}" aria-expanded="false" aria-controls="howto-{{ $i }}">{{ $h.title }}</button></h3>
         <div id="howto-{{ $i }}" class="accordion-collapse collapse" data-bs-parent="#howto">

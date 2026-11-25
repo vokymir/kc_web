@@ -1,41 +1,13 @@
+brand: Komenského centrum                 # short name in the header
+logo: logo.svg                            # file in assets/images
+goatcounter: "https://kcentrum.goatcounter.com/count"   # empty = no statistics script
 webmaster: {label: Správce webu, email: webmaster@kcentrum.eu}   # TODO real address
-brand: Komenského centrum   # short name in the header (long name stays in hero + <title>)
-nav_label: Menu
-logo: logo.svg
-nav:
-  - {label: Kdo jsme, href: "/#kdo-jsme"}
-  - {label: Co děláme, href: "/#sluzby"}
-  - {label: Kalendář, href: "/#kalendar"}
-  - {label: Kontakt, href: "/#kontakt"}
-  - {label: Mapa, href: "/#mapa"}
-  - {label: Dotace, href: "/dotace/"}
-
-# Link type -> default label (see partial links.html). Any link may override with `label:`.
-linktypes: {fb: Facebook, ig: Instagram, yt: YouTube, web: Web, msg: Messenger}
-
-org:
-  name: Centrum Jana Amose Komenského
-  facts:   # empty value = row is skipped
-    - {label: Provozovatel, value: Farní sbor ČCE v Přešticích}
-    - {label: Adresa, value: "Rebcova 557, 334 01 Přeštice"}
-    - {label: IČO, value: "48333123"}
-    - {label: Datová schránka, value: ""}   # TODO
-    - {label: Bankovní účet, value: "2700094457/2010"}
-    - {label: Telefon sboru, value: "+420 776 116 899"}
-    - {label: E-mail sboru, value: prestice@evangnet.cz}
-
-footer:
-  copyright: "© 2022 – {year} kcentrum.eu"
-  links:
-    - {label: Kurz základů křesťanství, url: /kurz/}
-    - {label: ČCE, url: "https://www.e-cirkev.cz"}
-    - {label: Evangelický portál, url: "https://www.evangnet.cz"}
-    - {label: Abeceda víry, url: "https://www.vira.cz"}
-    - {label: "Kdo je Ježíš?", url: "http://www.whoisjesus-really.com/czech/whois.htm"}
-    - {label: Svědectví o Ježíši, url: "http://www.znateho.cz"}
-    - {label: Farní sbor Merklín, url: "https://merklin.evangnet.cz"}
-
-notfound:
-  title: Stránka nenalezena
-  text: Omlouváme se, odkaz, který jste otevřeli, už neexistuje nebo byl přesunut. Zkuste začít na hlavní stránce.
-  button: Zobrazit hlavní stránku
+copyright: "© 2022 – {year} kcentrum.eu"  # {year} = current year
+linktypes: {facebook: Facebook, instagram: Instagram, youtube: YouTube, messenger: Messenger, web: Web}   # default button labels
+ui:                                       # texts used by templates (accessibility etc.)
+  skip_link: Přeskočit na obsah
+  menu_button: Menu
+  main_nav: Hlavní menu
+  footer_nav: Odkazy
+  new_window: (otevře se v novém okně)
+  search_unavailable: Vyhledávání funguje na sestaveném webu (npm run build).

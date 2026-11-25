@@ -1,7 +1,10 @@
 {{ define "main" }}
-{{ range hugo.Data.home.sections }}
-<section id="{{ .name }}" class="{{ .class }}">
-  <div class="container">{{ partial (printf "sections/%s.html" .name) (index hugo.Data.sections .name) }}</div>
-</section>
+{{ $sections := (site.GetPage "sections").Pages }}
+{{ range .Params.sections }}
+  {{ range where $sections "File.ContentBaseName" . }}
+  <section id="{{ .Params.id }}" class="{{ .Params.class }}" aria-labelledby="{{ .Params.id }}-heading">
+    <div class="container">{{ partial (printf "components/%s.html" .Params.component) . }}</div>
+  </section>
+  {{ end }}
 {{ end }}
 {{ end }}

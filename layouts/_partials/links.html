@@ -1,4 +1,4 @@
-{{/* Context: list of {type, url, label?}. Label falls back to data/site.yaml linktypes. */}}
-{{ with . }}<ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">{{ range . }}
-  <li><a class="btn btn-primary btn-sm" href="{{ .url }}" rel="noopener" target="_blank">{{ .label | default (index hugo.Data.site.linktypes .type) }}</a></li>
-{{ end }}</ul>{{ end }}
+{{/* Context: list of {type, url, label?}. Label defaults to data/site.yaml linktypes. Empty url = hidden. */}}
+{{ with . }}<ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">{{ range . }}{{ if .url }}
+  <li><a class="btn btn-primary btn-sm" href="{{ .url }}" rel="noopener" target="_blank">{{ .label | default (index hugo.Data.site.linktypes .type) }}<span class="visually-hidden"> {{ hugo.Data.site.ui.new_window }}</span></a></li>
+{{ end }}{{ end }}</ul>{{ end }}

@@ -1,10 +1,8 @@
-// Consent manager. Before opt-in: only the kc_consent cookie, no third-party requests.
-// Categories: analytics (Google Analytics), embeds (iframes of third parties).
-import Collapse from "bootstrap/js/dist/collapse";
-
+// Consent for third-party embeds (iframes). Statistics (GoatCounter) are cookie-less and need none.
+// Before opt-in only the kc_consent cookie exists and no third-party request is made.
 const box = document.getElementById("consent");
 if (box) {
-  const GA = box.dataset.ga || "", DAYS = Number(box.dataset.days) || 365, KEY = "kc_consent", V = 1;
+  const DAYS = Number(box.dataset.days) || 365, KEY = "kc_consent", V = 2;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -16,33 +14,8 @@ if (box) {
     } catch { return null; }
   };
   const write = (c) => {
-    const val = encodeURIComponent(JSON.stringify({ v: V, analytics: !!c.analytics, embeds: !!c.embeds, d: c.d ? 1 : 0, t: new Date().toISOString().slice(0, 10) }));
+    const val = encodeURIComponent(JSON.stringify({ v: V, embeds: !!c.embeds, d: c.d ? 1 : 0, t: new Date().toISOString().slice(0, 10) }));
     document.cookie = `${KEY}=${val}; max-age=${DAYS * 86400}; path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
-  };
-
-  const loadGA = () => {
-    if (!GA) return;
-    window["ga-disable-" + GA] = false;
-    if (window.gtag) return;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", GA);
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA);
-    document.head.append(s);
-  };
-  const purgeGA = () => {
-    if (!GA) return;
-    window["ga-disable-" + GA] = true;
-    const p = location.hostname.split(".");
-    const domains = ["", location.hostname, "." + p.slice(-2).join(".")];
-    document.cookie.split("; ").map((c) => c.split("=")[0])
-      .filter((n) => n === "_ga" || n.startsWith("_ga_"))
-      .forEach((n) => domains.forEach((d) => {
-        document.cookie = `${n}=; max-age=0; path=/${d ? "; domain=" + d : ""}`;
-      }));
   };
 
   // Embeds may have a "narrow" variant (< 768px), e.g. calendar: month on desktop, agenda on phones.
@@ -73,33 +46,18 @@ if (box) {
   });
   narrow.addEventListener("change", () => $$("[data-embed]").forEach(paint));
 
-  const apply = (c) => {
-    c.analytics ? loadGA() : purgeGA();
-    setEmbeds(c.embeds);
-    const a = $("#consent-analytics");
-    if (a) a.checked = !!c.analytics;
-    $("#consent-embeds").checked = !!c.embeds;
-  };
-  const show = (withSettings) => {
-    box.classList.remove("d-none");
-    if (withSettings) Collapse.getOrCreateInstance($("#consent-settings"), { toggle: false }).show();
-  };
-
-  let state = read() || { analytics: false, embeds: false, d: 0 };
+  let state = read() || { embeds: false, d: 0 };
   $$("[data-consent-embeds]").forEach((b) => b.classList.remove("d-none")); // buttons need JS
-  apply(state);
-  if (!state.d) show(false);
+  setEmbeds(state.embeds);
+  if (!state.d) box.classList.remove("d-none");
 
-  const commit = (c) => { state = { ...c, d: 1 }; write(state); apply(state); box.classList.add("d-none"); };
+  const commit = (embeds) => { state = { embeds, d: 1 }; write(state); setEmbeds(embeds); box.classList.add("d-none"); };
 
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-consent],[data-consent-embeds],[data-consent-open]");
     if (!t) return;
-    if (t.matches("[data-consent-open]")) return show(true);
-    if (t.matches("[data-consent-embeds]")) { state = { ...state, embeds: true }; write(state); return apply(state); }
-    const k = t.dataset.consent;
-    if (k === "all") commit({ analytics: !!GA, embeds: true });
-    else if (k === "none") commit({ analytics: false, embeds: false });
-    else commit({ analytics: !!$("#consent-analytics")?.checked, embeds: $("#consent-embeds").checked });
+    if (t.matches("[data-consent-open]")) { box.classList.remove("d-none"); box.focus(); }
+    else if (t.matches("[data-consent-embeds]")) commit(true);
+    else commit(t.dataset.consent === "all");
   });
 }
