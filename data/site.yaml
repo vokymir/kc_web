@@ -11,3 +11,6 @@ ui:                                       # texts used by templates (accessibili
   footer_nav: Odkazy
   new_window: (otevře se v novém okně)
   search_unavailable: Vyhledávání funguje na sestaveném webu (npm run build).
+  poster_enlarge: (zvětšit plakát)
+  lightbox_label: Plakát
+  close: Zavřít
