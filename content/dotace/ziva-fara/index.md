@@ -1,6 +1,6 @@
 +++
 title = "Živá fara"
-date = 2022-01-20T00:00:00Z
+date = 2022-01-20
 +++
 
 {{< image
