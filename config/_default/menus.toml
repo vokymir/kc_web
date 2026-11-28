@@ -27,11 +27,6 @@
   weight = 50
 
 [[main]]
-  name = "Dotace"
-  url = "/dotace/"
-  weight = 60
-
-[[main]]
   name = "Hledat"
   url = "/hledat/"
   weight = 70
@@ -48,6 +43,11 @@
   weight = 20
 
 [[footer]]
+  name = "Dotace"
+  url = "/dotace/"
+  weight = 25
+
+[[footer]]
   name = "Soukromí a cookies"
   url = "/cookies/"
   weight = 30
@@ -56,26 +56,6 @@
   name = "ČCE"
   url = "https://www.e-cirkev.cz"
   weight = 40
-
-[[footer]]
-  name = "Evangelický portál"
-  url = "https://www.evangnet.cz"
-  weight = 50
-
-[[footer]]
-  name = "Abeceda víry"
-  url = "https://www.vira.cz"
-  weight = 60
-
-[[footer]]
-  name = "Kdo je Ježíš?"
-  url = "http://www.whoisjesus-really.com/czech/whois.htm"
-  weight = 70
-
-[[footer]]
-  name = "Svědectví o Ježíši"
-  url = "http://www.znateho.cz"
-  weight = 80
 
 [[footer]]
   name = "Farní sbor Merklín"
