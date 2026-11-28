@@ -22,9 +22,10 @@ title = "Bohoslužby živě"
 text = "Každou neděli v 9:00 přenášíme bohoslužby živě na YouTube. Záznamy najdete na našem kanálu."
 
 [live.embed]
-url = "https://www.youtube-nocookie.com/embed/live_stream?channel=UCPoRdlFsCPYOdnCI506n68A"
+url = "https://www.youtube-nocookie.com/embed/playlist?list=PLGcraFcNVZaTjDD_pEaL--R1TzE1AmBiw"
 open_url = "https://www.youtube.com/channel/UCPoRdlFsCPYOdnCI506n68A"
-title = "Živý přenos bohoslužby"
+title = "Záznam bohoslužeb"
 provider = "YouTube"
 +++
-Rebcova 557, hned první dům v ulici od vlakového i autobusového nádraží. Přijďte osobně, nebo se přidejte online.
+Rebcova 557, hned první dům v ulici od vlakového i autobusového nádraží.
+Přijďte osobně, nebo se podívejte na bohoslužbu online.
