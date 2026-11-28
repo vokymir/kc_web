@@ -1,6 +1,6 @@
 ---
 title: "Denní stacionář Kristián – II. etapa"
-date: 2023-02-01
+date: 2020-06-01
 draft: false
 ---
 
@@ -22,5 +22,7 @@ draft: false
 péči.
 
 **Předmět projektu:** Dovybavení objektu denního stacionáře.
+
+[Projekt na dotaceeu.cz](https://dotaceeu.cz/cs/statistiky-a-analyzy/mapa-projektu/projekty/06-integrovany-regionalni-operacni-program/06-4-komunitne-vedeny-mistni-rozvoj/denni-stacionar-kristian-ii-etapa)
 
 *Projekt je spolufinancován Evropskou unií z Fondu pro regionální rozvoj v rámci IROP pod záštitou Ministerstva pro místní rozvoj ČR.*

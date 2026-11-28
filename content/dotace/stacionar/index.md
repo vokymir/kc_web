@@ -1,6 +1,6 @@
 +++
 title = "Denní stacionář Kristián"
-date = 2017-11-02T00:00:00Z
+date = 2016-08-16
 +++
 
 {{< image
@@ -21,6 +21,8 @@ date = 2017-11-02T00:00:00Z
 poskytovat potřebnou sociální péči.
 
 **Předmět projektu:** Projekt řeší vybudování nového denního stacionáře.
+
+[Projekt na dotaceeu.cz](https://dotaceeu.cz/cs/statistiky-a-analyzy/mapa-projektu/projekty/06-integrovany-regionalni-operacni-program/06-2-zkvalitneni-verejnych-sluzeb-a-podminek-zivot/denni-stacionar-kristian)
 
 *Projekt je spolufinancován Evropskou unií z Fondu pro regionální rozvoj v rámci
 IROP pod záštitou MMR ČR.*

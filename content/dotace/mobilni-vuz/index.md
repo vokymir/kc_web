@@ -1,6 +1,6 @@
 ---
 title: "Mobilní vůz pro Denní stacionář v Přešticích"
-date: 2017-11-01
+date: 2019-01-01
 draft: false
 ---
 
@@ -26,6 +26,8 @@ dle vlastních zkušeností a zkušeností provozovatele denního stacionáře z
 požadavky na vůz: dvě řady samostatných sedadel, snadný nástup i do zadních řad,
 variabilita prostoru vzhledem k potřebám uživatelů, velký úložný prostor –
 možnost transportu invalidního vozíku.
+
+[Projekt na dotaceeu.cz](https://dotaceeu.cz/cs/statistiky-a-analyzy/mapa-projektu/projekty/06-integrovany-regionalni-operacni-program/06-4-komunitne-vedeny-mistni-rozvoj/mobilni-vuz-pro-denni-stacionar-v-presticich)
 
 *Projekt je spolufinancován Evropskou unií z Fondu pro regionální rozvoj v rámci
 IROP pod záštitou MMR ČR.*
