@@ -6,8 +6,8 @@
 
 /* ---------- Design tokens: change colours, spacing and sizes here, nowhere else ---------- */
 :root{
-  --primary:hsl(212 65% 32%);   /* TODO: exact blue of the old site */
-  --secondary:hsl(45 95% 48%);  /* TODO: exact yellow of the old site */
+  --primary:hsl(203.39, 50.86%, 45.49%);
+  --secondary:hsl(45.3, 100%, 70.39%);
   --primary-strong:color-mix(in oklab,var(--primary),black 25%);
   --primary-subtle:color-mix(in oklab,var(--primary) 10%,white);
   --secondary-strong:color-mix(in oklab,var(--secondary),black 15%);
