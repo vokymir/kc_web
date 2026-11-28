@@ -1,0 +1,72 @@
+name: Build and deploy to Rozhled
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Get the Hugo source from GitHub
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      # Install Node.js for PostCSS
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # Install PostCSS and other npm dependencies
+      - name: Install npm dependencies
+        run: npm ci
+
+      # Install Hugo Extended
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.170.0'
+          extended: true
+
+      # Build using the staging domain
+      - name: Build website
+        env:
+          HUGO_BASEURL: ${{ vars.SITE_BASE_URL }}
+        run: |
+          test -n "$HUGO_BASEURL" || {
+            echo "SITE_BASE_URL is not configured"
+            exit 1
+          }
+
+          hugo --cleanDestinationDir --gc --minify
+
+      # Upload public/ to Rozhled
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+
+          protocol: ftp
+          port: 21
+
+          local-dir: ./public/
+          server-dir: ${{ vars.FTP_SERVER_DIR }}
+
+          # First run: simulate changes without uploading
+          dry-run: true
