@@ -3,7 +3,7 @@ name: Build and deploy to Rozhled
 on:
   push:
     branches:
-      - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -69,4 +69,4 @@ jobs:
           server-dir: ${{ vars.FTP_SERVER_DIR }}
 
           # First run: simulate changes without uploading
-          dry-run: true
+          dry-run: false
