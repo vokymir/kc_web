@@ -7,7 +7,7 @@
 <meta name="description" content="{{ .Description | default site.Params.description }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
-<link rel="preload" href="/fonts/ubuntu-v21-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ubuntu-v21-latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin>
 {{ with (templates.Defer (dict "key" "global")) }}
   {{ with resources.Get "css/main.css" | css.PostCSS | minify | fingerprint }}
     <link rel="stylesheet"
