@@ -4,7 +4,7 @@ description = "Výstavy, přednášky, koncerty, práce s dětmi, péče o senio
 # --- Footer ---
 copyright_since = 2022
 copyright_owner = "kcentrum.eu"
-webmaster = "webmaster@kcentrum.eu"   # TODO real address
+webmaster = "webmaster@kcentrum.eu"
 
 # --- Statistics: GoatCounter is cookie-less; empty = no script ---
 goatcounter = "https://kcentrum.goatcounter.com/count"
