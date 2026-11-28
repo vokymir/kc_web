@@ -13,13 +13,16 @@ disableKinds = ["taxonomy", "term"]
   minifyOutput = true
 
 [outputs]
-  home = ["html", "rss", "nginx", "caddy"]
+  home = ["html", "rss", "nginx", "caddy", "htaccess"]
 
 [mediaTypes."text/x-nginx"]
   suffixes = ["conf"]
 
 [mediaTypes."text/x-caddy"]
   suffixes = ["caddyfile"]
+
+[mediaTypes."text/x-htaccess"]
+  suffixes = ["htaccess"]
 
 [outputFormats.nginx]
   baseName = "redirects"
@@ -30,6 +33,12 @@ disableKinds = ["taxonomy", "term"]
 [outputFormats.caddy]
   baseName = "redirects"
   mediaType = "text/x-caddy"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.htaccess]
+  baseName = ""
+  mediaType = "text/x-htaccess"
   isPlainText = true
   notAlternative = true
 
