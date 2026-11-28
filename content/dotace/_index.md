@@ -12,4 +12,5 @@ outputs = ["html"]   # entries have no pages of their own, so an RSS feed would 
   render = "never"
   list = "local"
 +++
-Projekty, které se podařilo uskutečnit díky podpoře Evropské unie, církve a dalších poskytovatelů.
+Projekty, které se podařilo uskutečnit díky podpoře Evropské unie, církve a
+dalších.

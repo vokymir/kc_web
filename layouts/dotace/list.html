@@ -1,12 +1,27 @@
 {{ define "main" }}
 <div class="container section">
   <div class="prose"><h1>{{ .Title }}</h1>{{ .Content }}</div>
+
   {{ range .Pages.ByDate.Reverse }}
-  {{ $id := path.Base .Path }}{{ $entry := . }}
-  <article class="entry" aria-labelledby="{{ $id }}-heading">
-    <div class="prose"><h2 id="{{ $id }}-heading">{{ .Title }}</h2>{{ .Content }}</div>
-    {{ with .Params.image }}{{ partial "image.html" (dict "page" $entry "image" . "alt" $entry.Params.alt "width" 800 "sizes" "(min-width: 992px) 800px, 100vw" "class" "img-fluid rounded space-top") }}{{ end }}
-  </article>
+    {{ $id := path.Base .Path }}
+    {{ $entry := . }}
+
+    <article class="entry" aria-labelledby="{{ $id }}-heading">
+      <div class="prose">
+        <h2 id="{{ $id }}-heading">{{ .Title }}</h2>
+        {{ .Content }}
+      </div>
+
+      {{ with $entry.Params.image }}
+        {{ partial "image.html" (dict
+          "image" .
+          "alt" $entry.Params.alt
+          "width" 500
+          "sizes" "(min-width: 992px) 500px, 100vw"
+          "class" "img-fluid rounded space-top"
+        ) }}
+      {{ end }}
+    </article>
   {{ end }}
 </div>
 {{ end }}

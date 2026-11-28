@@ -1,0 +1,13 @@
+{{- $image := .Get "image" -}}
+
+{{- if not $image -}}
+{{ errorf "site-image shortcode requires an image parameter: %s" .Position }}
+{{- else -}}
+{{- partial "image.html" (dict
+"image" $image
+"alt" (.Get "alt")
+"width" (default 800 (.Get "width"))
+"sizes" (.Get "sizes")
+"class" (default "img-fluid rounded space-top" (.Get "class"))
+) -}}
+{{- end -}}
