@@ -1,4 +1,5 @@
 # kcentrum.eu (Hugo ≥ 0.163 extended, Bootstrap 5.3, Pagefind)
+.
 `npm install`, then `hugo server`. Production: `npm run build` (Hugo + PurgeCSS + search index in `public/pagefind/`; search works only on that build).
 
 ## Where things live
