@@ -12,6 +12,10 @@ draft: false
   class="img-fluid"
 >}}
 
+**Operační program:** INTEGROVANÝ REGIONÁLNÍ OPERAČNÍ PROGRAM
+
+**Číslo a název výzvy:** 172/06_16_072/CLLD_16_01_118 3.výzva MAS Aktivios-IROP-Infrastruktura pro sociální služby
+
 **Registrační číslo:** CZ.06.4.59/0.0/0.0/16_072/0011748
 
 **Cíl projektu:** Cílem projektu je pořízení automobilu určeného pro ambulantní
