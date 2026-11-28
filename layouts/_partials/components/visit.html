@@ -1,0 +1,13 @@
+{{ $id := path.Base .Path }}
+<h2 id="{{ $id }}-heading">{{ .Title }}</h2>
+<div class="lead mb-3">{{ .Content }}</div>
+<div class="row g-4">
+  <div class="col-lg-6">{{ partial "embed.html" .Params.map }}</div>
+  <div class="col-lg-6">{{ partial "embed.html" .Params.tour }}</div>
+</div>
+{{ with .Params.live }}
+<div class="row g-4 align-items-center space-top">
+  <div class="col-lg-6"><h3>{{ .title }}</h3><p>{{ .text }}</p></div>
+  <div class="col-lg-6">{{ partial "embed.html" .embed }}</div>
+</div>
+{{ end }}

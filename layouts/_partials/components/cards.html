@@ -1,9 +1,11 @@
-{{/* All service cards (content/services/). Used on the home page and on the photo gallery page. */}}
+{{/* All service cards (content/services/). Used on the home page and on the cards-page layout. */}}
+{{ with site.GetPage "services" }}
 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
-{{ range (site.GetPage "services").Pages.ByWeight }}
+  {{ range .Pages.ByWeight }}
+  {{ $card := . }}
   <div class="col" id="{{ path.Base .Path }}">
     <article class="card h-100">
-      {{ partial "image.html" (dict "src" .Params.image "alt" .Params.alt "width" 480 "sizes" "(min-width: 992px) 400px, (min-width: 576px) 45vw, 100vw" "class" "card-img-top") }}
+      {{ with .Params.image }}{{ partial "image.html" (dict "page" $card "image" . "alt" $card.Params.alt "width" 480 "sizes" "(min-width: 992px) 400px, (min-width: 576px) 45vw, 100vw" "class" "card-img-top") }}{{ end }}
       <div class="card-body d-flex flex-column">
         <h3 class="card-title h5">{{ .Title }}</h3>
         <div class="card-text mb-3">{{ .Content }}</div>
@@ -11,5 +13,6 @@
       </div>
     </article>
   </div>
-{{ end }}
+  {{ end }}
 </div>
+{{ end }}

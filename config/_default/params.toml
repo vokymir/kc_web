@@ -1,0 +1,20 @@
+# --- Search engines and link previews (pages can override with their own description) ---
+description = "Výstavy, přednášky, koncerty, práce s dětmi, péče o seniory, tanec, bohoslužby. Místo, kde se slova naplňují v činech."
+
+# --- Footer ---
+copyright_since = 2022
+copyright_owner = "kcentrum.eu"
+webmaster = "webmaster@kcentrum.eu"   # TODO real address
+
+# --- Statistics: GoatCounter is cookie-less; empty = no script ---
+goatcounter = "https://kcentrum.goatcounter.com/count"
+
+# --- Header ---
+[brand]
+  name = "Komenského centrum"   # short name; the long one is the hero title
+  image = "logo.svg"            # file in assets/images/
+
+# --- Cookie banner (texts: i18n/) ---
+[consent]
+  days = 365                    # how long the visitor's choice is remembered
+  policy_url = "/cookies/"

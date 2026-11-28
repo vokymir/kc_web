@@ -1,0 +1,12 @@
+# Generated from data/redirects.toml. Paste into the matching site block of your Caddyfile.
+# --- this site: old paths -> new places ---
+{{ range hugo.Data.redirects.paths -}}
+redir {{ .from }} "{{ .to }}" 301
+redir {{ .from }}/ "{{ .to }}" 301
+{{ end }}
+# --- old site on another domain: ?page_id=N (the catch-all must stay last) ---
+{{ range hugo.Data.redirects.page_ids -}}
+@page{{ .id }} query page_id={{ .id }}
+redir @page{{ .id }} "{{ .to }}" 301
+{{ end -}}
+redir "{{ site.BaseURL }}" 301

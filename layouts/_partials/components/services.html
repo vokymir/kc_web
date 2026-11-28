@@ -1,3 +1,4 @@
-<h2 id="{{ .Params.id }}-heading">{{ .Title }}</h2>
-<div class="lead mb-4">{{ .Content }}</div>
+{{ $id := path.Base .Path }}
+<h2 id="{{ $id }}-heading">{{ .Title }}</h2>
+<div class="lead space-bottom">{{ .Content }}</div>
 {{ partial "components/cards.html" . }}

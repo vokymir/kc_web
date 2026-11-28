@@ -1,7 +1,7 @@
-{{/* Context: section page (content/sections/hero.md) */}}
-{{ partial "image.html" (dict "src" .Params.image "alt" .Params.alt "width" 1600 "class" "position-absolute top-0 start-0 w-100 h-100 object-fit-cover" "eager" true) }}
+{{ $id := path.Base .Path }}
+{{ with .Params.image }}{{ partial "image.html" (dict "page" $ "image" . "alt" $.Params.alt "width" 1600 "class" "position-absolute top-0 start-0 w-100 h-100 object-fit-cover" "eager" true) }}{{ end }}
 <div class="position-absolute top-0 start-0 w-100 h-100 hero-overlay"></div>
-<div class="position-relative py-5 col-lg-7">
-  <h1 id="{{ .Params.id }}-heading" class="display-5 fw-bold text-white mb-2">{{ .Title }}</h1>
-  <p class="lead mb-0">{{ .Params.subtitle }}</p>
+<div class="position-relative section col-lg-7">
+  <h1 id="{{ $id }}-heading" class="display-5 fw-bold text-white mb-2">{{ .Params.title | default site.Title }}</h1>
+  {{ with .Params.subtitle }}<p class="lead mb-0">{{ . }}</p>{{ end }}
 </div>

@@ -1,0 +1,83 @@
+# Menus are plain lists; weight = order, name = label, url = target.
+
+# --- Header ---
+[[main]]
+  name = "Kdo jsme"
+  url = "/#kdo-jsme"
+  weight = 10
+
+[[main]]
+  name = "Co děláme"
+  url = "/#sluzby"
+  weight = 20
+
+[[main]]
+  name = "Kalendář"
+  url = "/#kalendar"
+  weight = 30
+
+[[main]]
+  name = "Kontakt"
+  url = "/#kontakt"
+  weight = 40
+
+[[main]]
+  name = "Navštivte nás"
+  url = "/#navstivte-nas"
+  weight = 50
+
+[[main]]
+  name = "Dotace"
+  url = "/dotace/"
+  weight = 60
+
+[[main]]
+  name = "Hledat"
+  url = "/hledat/"
+  weight = 70
+
+# --- Footer: own pages first, then partner sites ---
+[[footer]]
+  name = "Kurz základů křesťanství"
+  url = "/kurz/"
+  weight = 10
+
+[[footer]]
+  name = "Fotogalerie"
+  url = "/fotogalerie/"
+  weight = 20
+
+[[footer]]
+  name = "Soukromí a cookies"
+  url = "/cookies/"
+  weight = 30
+
+[[footer]]
+  name = "ČCE"
+  url = "https://www.e-cirkev.cz"
+  weight = 40
+
+[[footer]]
+  name = "Evangelický portál"
+  url = "https://www.evangnet.cz"
+  weight = 50
+
+[[footer]]
+  name = "Abeceda víry"
+  url = "https://www.vira.cz"
+  weight = 60
+
+[[footer]]
+  name = "Kdo je Ježíš?"
+  url = "http://www.whoisjesus-really.com/czech/whois.htm"
+  weight = 70
+
+[[footer]]
+  name = "Svědectví o Ježíši"
+  url = "http://www.znateho.cz"
+  weight = 80
+
+[[footer]]
+  name = "Farní sbor Merklín"
+  url = "https://merklin.evangnet.cz"
+  weight = 90

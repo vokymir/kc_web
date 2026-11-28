@@ -1,9 +1,12 @@
-{{/* Context: {src, alt, width, sizes?, class?, eager?}. src lives in assets/images.
+{{/* Context: {image, page?, alt?, width, sizes?, class?, eager?}. No image = nothing rendered.
+     With `page` the file is looked up in that page's bundle (next to its index.md), otherwise in assets/images.
      alt missing -> file name without extension; alt: "" -> decorative image.
      width = widest displayed size in CSS px. Builds webp at 0.5x, 1x, 2x (never above the original) as srcset. */}}
-{{ $img := resources.Get (printf "images/%s" .src) }}
-{{ if not $img }}{{ errorf "image not found: assets/images/%s" .src }}{{ end }}
-{{ $alt := .alt }}{{ if eq (printf "%T" $alt) "<nil>" }}{{ $alt = strings.TrimSuffix (path.Ext .src) (path.Base .src) }}{{ end }}
+{{ if .image }}
+{{ $img := "" }}
+{{ with .page }}{{ $img = .Resources.Get $.image }}{{ else }}{{ $img = resources.Get (printf "images/%s" $.image) }}{{ end }}
+{{ if not $img }}{{ errorf "image %q not found (put it next to the page's index.md, or in assets/images for global images)" .image }}{{ end }}
+{{ $alt := .alt }}{{ if eq (printf "%T" $alt) "<nil>" }}{{ $alt = strings.TrimSuffix (path.Ext .image) (path.Base .image) }}{{ end }}
 {{ $loading := cond (.eager | default false) "eager" "lazy" }}
 {{ if eq $img.MediaType.SubType "svg" }}
 <img class="{{ .class }}" src="{{ $img.RelPermalink }}" alt="{{ $alt }}" loading="{{ $loading }}">
@@ -13,4 +16,5 @@
 {{ $widths = uniq $widths }}
 {{ $main := $img.Resize (printf "%dx webp q80" (int (math.Min (float .width) (float $img.Width)))) }}
 <img class="{{ .class }}" src="{{ $main.RelPermalink }}" srcset="{{ range $i, $w := $widths }}{{ with $img.Resize (printf "%dx webp q80" $w) }}{{ if $i }}, {{ end }}{{ .RelPermalink }} {{ .Width }}w{{ end }}{{ end }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $main.Width }}" height="{{ $main.Height }}" alt="{{ $alt }}" loading="{{ $loading }}">
+{{ end }}
 {{ end }}

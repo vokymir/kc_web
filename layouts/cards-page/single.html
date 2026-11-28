@@ -1,6 +1,6 @@
 {{ define "main" }}
-<div class="container py-5">
-  <div class="prose mb-4"><h1>{{ .Title }}</h1>{{ .Content }}</div>
+<div class="container section">
+  <div class="prose space-bottom"><h1>{{ .Title }}</h1>{{ .Content }}</div>
   {{ partial "components/cards.html" . }}
 </div>
 {{ end }}

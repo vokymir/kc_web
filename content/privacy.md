@@ -1,8 +1,8 @@
----
-title: Ochrana soukromí a cookies
-url: /cookies/
-description: Jaké údaje web zpracovává, jaké cookies ukládá a jaká máte práva.
----
++++
+title = "Ochrana soukromí a cookies"
+url = "/cookies/"
+description = "Jaké údaje web zpracovává, jaké cookies ukládá a jaká máte práva."
++++
 Tato stránka je zároveň informací o zpracování osobních údajů a o cookies. Web provozuje Farní sbor ČCE v Přešticích (kontakt najdete v sekci [Kontakt](/#kontakt)). Máme zájem zpracovávat co nejméně údajů.
 
 ## Statistiky návštěvnosti

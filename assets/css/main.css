@@ -1,71 +1,109 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
+
+/* ---------- Fonts ---------- */
 @font-face{font-family:Ubuntu;font-weight:400;font-display:swap;src:url(/fonts/Ubuntu-Regular.woff2) format("woff2")}
 @font-face{font-family:Ubuntu;font-weight:700;font-display:swap;src:url(/fonts/Ubuntu-Bold.woff2) format("woff2")}
 
-/* Brand: change the colour here (hex + its rgb triplet), Bootstrap does the rest. */
+/* ---------- Design tokens: change colours, spacing and sizes here, nowhere else ---------- */
 :root{
-  --kc-primary:#1d4e89;   /* TODO: exact blue from kcentrum.eu */
-  --kc-secondary:#f2b705; /* TODO: exact yellow */
-  --bs-primary:var(--kc-primary);--bs-primary-rgb:29,78,137;
-  --bs-secondary:var(--kc-secondary);--bs-secondary-rgb:242,183,5;
-  --bs-warning:var(--kc-secondary);--bs-warning-rgb:242,183,5;
-  --bs-link-color-rgb:29,78,137;--bs-link-hover-color-rgb:22,59,105;
-  --bs-body-font-family:Ubuntu,system-ui,sans-serif;
-  --bs-heading-color:var(--kc-primary);
+  --primary:hsl(212 65% 32%);   /* TODO: exact blue of the old site */
+  --secondary:hsl(45 95% 48%);  /* TODO: exact yellow of the old site */
+  --primary-strong:color-mix(in oklab,var(--primary),black 25%);
+  --primary-subtle:color-mix(in oklab,var(--primary) 10%,white);
+  --secondary-strong:color-mix(in oklab,var(--secondary),black 15%);
+  --font:Ubuntu,system-ui,sans-serif;
 
-  /* Fluid scale: every spacing in the site comes from these four. */
-  --space-1:clamp(.5rem,1.5vw,.75rem);
-  --space-2:clamp(1rem,3vw,1.5rem);
-  --space-3:clamp(1.5rem,4.5vw,2.5rem);
-  --space-4:clamp(2.5rem,7vw,4.5rem);
+  /* fluid spacing: min, scales with the viewport, max */
+  --space-sm:clamp(.5rem,1.5vw,.75rem);
+  --space-md:clamp(1rem,3vw,1.5rem);
+  --space-lg:clamp(1.5rem,4.5vw,2.5rem);
+  --space-xl:clamp(2.5rem,7vw,4.5rem);
+
+  --container:72rem;
+  --prose:65ch;
+  --narrow:50rem;
+  --logo-size:2.25rem;
+  --card-ratio:3/2;
 }
+
+/* ---------- Bootstrap bridge: our tokens drive Bootstrap's own variables (no !important needed) ---------- */
+:root{
+  --bs-body-font-family:var(--font);
+  --bs-heading-color:var(--primary);
+  --bs-focus-ring-color:color-mix(in srgb,var(--primary) 35%,transparent);
+}
+.btn-primary{
+  --bs-btn-bg:var(--primary);--bs-btn-border-color:var(--primary);
+  --bs-btn-hover-bg:var(--primary-strong);--bs-btn-hover-border-color:var(--primary-strong);
+  --bs-btn-active-bg:var(--primary-strong);--bs-btn-active-border-color:var(--primary-strong);
+  --bs-btn-disabled-bg:var(--primary);--bs-btn-disabled-border-color:var(--primary);
+}
+.btn-secondary{
+  --bs-btn-color:black;--bs-btn-hover-color:black;--bs-btn-active-color:black;--bs-btn-disabled-color:black;
+  --bs-btn-bg:var(--secondary);--bs-btn-border-color:var(--secondary);
+  --bs-btn-hover-bg:var(--secondary-strong);--bs-btn-hover-border-color:var(--secondary-strong);
+  --bs-btn-active-bg:var(--secondary-strong);--bs-btn-active-border-color:var(--secondary-strong);
+  --bs-btn-disabled-bg:var(--secondary);--bs-btn-disabled-border-color:var(--secondary);
+}
+.btn-outline-primary{
+  --bs-btn-color:var(--primary);--bs-btn-border-color:var(--primary);
+  --bs-btn-hover-bg:var(--primary);--bs-btn-hover-border-color:var(--primary);
+  --bs-btn-active-bg:var(--primary);--bs-btn-active-border-color:var(--primary);
+}
+.btn-primary,.btn-secondary,.btn-outline-primary{
+  --bs-btn-focus-box-shadow:0 0 0 .25rem color-mix(in srgb,var(--primary) 45%,transparent);
+}
+.accordion{
+  --bs-accordion-active-color:var(--primary);
+  --bs-accordion-active-bg:var(--primary-subtle);
+  --bs-accordion-btn-focus-box-shadow:0 0 0 .25rem color-mix(in srgb,var(--primary) 25%,transparent);
+}
+.container,.row,.g-4{--bs-gutter-x:var(--space-md)}   /* container padding and row gutters must match, or rows poke out */
+.g-4{--bs-gutter-y:var(--space-md)}
+.container{max-width:var(--container)}
+.card{--bs-card-spacer-y:var(--space-md);--bs-card-spacer-x:var(--space-md)}
+
+/* ---------- Base ---------- */
 html{font-size:clamp(1rem,.94rem + .3vw,1.125rem);scroll-padding-top:4.5rem}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;overflow-wrap:break-word;overflow-x:clip}
-main{flex:1 0 auto} /* short pages: footer stays at the bottom */ /* clip = safety net, causes are fixed individually */
+main{flex:1 0 auto}   /* short pages keep the footer at the bottom */
 img,svg,iframe,video{max-width:100%}
 h1,h2,h3{hyphens:auto}
+a{color:var(--primary)}
+a:hover{color:var(--primary-strong)}
+:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
 .lead{font-size:clamp(1.05rem,1rem + .3vw,1.25rem)}
 
-/* Bootstrap's fixed spacing -> fluid. Container padding and row gutters MUST share one value, or rows poke out. */
-.container,.row{--bs-gutter-x:var(--space-2)}
-.container{max-width:72rem}
-.g-4{--bs-gutter-x:var(--space-2);--bs-gutter-y:var(--space-2)}
-.py-5{padding-block:var(--space-4)!important}
-.pt-4{padding-top:var(--space-3)!important}
-.mt-4{margin-top:var(--space-3)!important}
-.mb-4{margin-bottom:var(--space-3)!important}
-.mt-5{margin-top:var(--space-4)!important}
-.gap-4{gap:var(--space-2)!important}
-.card{--bs-card-spacer-y:var(--space-2);--bs-card-spacer-x:var(--space-2)}
+/* ---------- Layout helpers ---------- */
+.section{padding-block:var(--space-xl)}
+.space-top{margin-top:var(--space-lg)}
+.space-bottom{margin-bottom:var(--space-lg)}
+.gap-md{gap:var(--space-md)}
+.prose{max-width:var(--prose);min-width:0}
+.narrow{max-width:var(--narrow)}
 
-/* buttons use brand colours */
-.btn-primary{--bs-btn-bg:var(--kc-primary);--bs-btn-border-color:var(--kc-primary);--bs-btn-hover-bg:#163b69;--bs-btn-hover-border-color:#163b69;--bs-btn-active-bg:#163b69;--bs-btn-active-border-color:#163b69}
-.btn-outline-primary{--bs-btn-color:var(--kc-primary);--bs-btn-border-color:var(--kc-primary);--bs-btn-hover-bg:var(--kc-primary);--bs-btn-hover-border-color:var(--kc-primary);--bs-btn-active-bg:var(--kc-primary);--bs-btn-active-border-color:var(--kc-primary)}
-.btn-warning{--bs-btn-bg:var(--kc-secondary);--bs-btn-border-color:var(--kc-secondary);--bs-btn-hover-bg:#d9a504;--bs-btn-hover-border-color:#d9a504}
+/* ---------- Brand ---------- */
+.bg-brand{background-color:var(--primary)}
+.text-brand{color:var(--primary)}
+.link-accent{color:var(--secondary)}
+.link-accent:hover{color:color-mix(in oklab,var(--secondary),white 30%)}
 
-/* things Bootstrap has no class for */
+/* ---------- Components ---------- */
 .navbar-brand{min-width:0;margin-right:0;white-space:normal;font-size:clamp(1rem,.85rem + 1.6vw,1.25rem)}
-.navbar-brand img{width:2.25rem;height:2.25rem;object-fit:contain;flex:none}
-.hero-overlay{background:linear-gradient(90deg,rgb(0 0 0/.65),rgb(0 0 0/.1))}
-.card-img-top{height:auto;aspect-ratio:3/2;object-fit:cover}
-.prose{max-width:65ch;min-width:0}
-.narrow{max-width:50rem}
-.donate{max-width:40rem}
+.navbar-brand img{width:var(--logo-size);height:var(--logo-size);object-fit:contain;flex:none}
+.hero-overlay{background:linear-gradient(90deg,hsl(0 0% 0% / .65),hsl(0 0% 0% / .1))}
+.card-img-top{height:auto;aspect-ratio:var(--card-ratio);object-fit:cover}
+.donate{max-width:var(--narrow)}
 .donate-qr{width:clamp(6rem,30vw,9rem);height:auto;flex:none}
-.consent{max-height:85vh;overflow-y:auto}
+.entry{margin-top:var(--space-xl);padding-top:var(--space-lg);border-top:4px solid var(--secondary)}
 
-/* embed placeholder: grey box with text, iframe fades in once loaded */
+/* embeds: grey box with text until the iframe has loaded, then only the iframe */
 .embed-live{background:var(--bs-secondary-bg);border-radius:var(--bs-border-radius);overflow:hidden;isolation:isolate}
 .embed-live::after{content:attr(data-loading);position:absolute;inset:0;z-index:-1;display:grid;place-items:center;color:var(--bs-secondary-color)}
 .embed-live iframe{opacity:0;transition:opacity .3s}
+.embed-loaded{background:none}
+.embed-loaded::after{content:none}
 .embed-loaded iframe{opacity:1}
 
-/* Pagefind search UI follows the brand */
-:root{--pagefind-ui-primary:var(--kc-primary);--pagefind-ui-font:Ubuntu,system-ui,sans-serif}
-
-/* poster thumbnail + overlay */
-.poster img{width:clamp(6rem,22vw,9rem);height:auto}
-.lightbox{padding:0;border:0;background:transparent;max-width:100vw;max-height:100dvh;overflow:visible}
-.lightbox::backdrop{background:rgb(0 0 0/.85)}
-.lightbox img{display:block;max-width:min(92vw,56rem);max-height:88dvh;width:auto;height:auto;border-radius:var(--bs-border-radius)}
-.lightbox__close{position:absolute;top:.5rem;right:.5rem;padding:.75rem;border-radius:50%;background-color:#fff;opacity:1}
+/* ---------- Third-party UI ---------- */
+:root{--pagefind-ui-primary:var(--primary);--pagefind-ui-font:var(--font)}

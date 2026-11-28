@@ -1,10 +1,13 @@
 {{ define "main" }}
-{{ $sections := (site.GetPage "sections").Pages }}
+{{ $sections := slice }}{{ with site.GetPage "sections" }}{{ $sections = .Pages }}{{ end }}
 {{ range .Params.sections }}
-  {{ range where $sections "File.ContentBaseName" . }}
-  <section id="{{ .Params.id }}" class="{{ .Params.class }}" aria-labelledby="{{ .Params.id }}-heading">
-    <div class="container">{{ partial (printf "components/%s.html" .Params.component) . }}</div>
+  {{ $id := . }}
+  {{ range $sections }}{{ if eq (path.Base .Path) $id }}{{ $section := . }}
+  <section id="{{ $id }}" class="{{ .Params.class }}" aria-labelledby="{{ $id }}-heading">
+    <div class="container">
+      {{ with .Params.component }}{{ partial (printf "components/%s.html" .) $section }}{{ else }}{{ errorf "section %q has no component in its front matter" $id }}{{ end }}
+    </div>
   </section>
-  {{ end }}
+  {{ end }}{{ end }}
 {{ end }}
 {{ end }}

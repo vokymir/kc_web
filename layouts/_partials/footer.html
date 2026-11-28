@@ -1,10 +1,12 @@
 <footer class="bg-black text-white py-4 small">
   <div class="container">
-    <nav aria-label="{{ hugo.Data.site.ui.footer_nav }}">
-      <ul class="list-inline mb-2">{{ range hugo.Data.menu.footer }}<li class="list-inline-item me-3"><a class="link-warning" href="{{ .href }}">{{ .label }}</a></li>{{ end }}</ul>
+    {{ with site.Menus.footer }}
+    <nav aria-label="{{ i18n "footer_nav" }}">
+      <ul class="list-inline mb-2">{{ range . }}<li class="list-inline-item me-3"><a class="link-accent" href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}</ul>
     </nav>
-    <p class="mb-0">{{ replace hugo.Data.site.copyright "{year}" (now.Format "2006") }} ·
-      {{ hugo.Data.site.webmaster.label }}: <a class="link-light" href="mailto:{{ hugo.Data.site.webmaster.email }}">{{ hugo.Data.site.webmaster.email }}</a> ·
-      <button type="button" class="btn btn-link btn-sm p-0 align-baseline link-light" data-consent-open>{{ hugo.Data.consent.manage }}</button></p>
+    {{ end }}
+    <p class="mb-0">{{ i18n "copyright" (dict "since" site.Params.copyright_since "year" now.Year "owner" site.Params.copyright_owner) }}
+      {{ with site.Params.webmaster }}· {{ i18n "webmaster" }}: <a class="link-light" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+      · <button type="button" class="btn btn-link btn-sm p-0 align-baseline link-light" data-consent-open>{{ i18n "manage_cookies" }}</button></p>
   </div>
 </footer>

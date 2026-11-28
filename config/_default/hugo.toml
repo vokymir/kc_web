@@ -1,0 +1,56 @@
+# --- Site identity: what visitors and search engines see ---
+baseURL = "https://kcentrum.eu/"
+title = "Komenského centrum v Přešticích"
+locale = "cs"
+defaultContentLanguage = "cs"      # selects i18n/cs.toml
+
+# --- Generated pages and files ---
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+# --- Output: HTML is minified; redirect files are generated for nginx and Caddy ---
+[minify]
+  minifyOutput = true
+
+[outputs]
+  home = ["html", "rss", "nginx", "caddy"]
+
+[mediaTypes."text/x-nginx"]
+  suffixes = ["conf"]
+
+[mediaTypes."text/x-caddy"]
+  suffixes = ["caddyfile"]
+
+[outputFormats.nginx]
+  baseName = "redirects"
+  mediaType = "text/x-nginx"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.caddy]
+  baseName = "redirects"
+  mediaType = "text/x-caddy"
+  isPlainText = true
+  notAlternative = true
+
+# --- Build pipeline: PurgeCSS reads hugo_stats.json to drop unused Bootstrap CSS ---
+[build.buildStats]
+  enable = true
+
+[[build.cachebusters]]
+  source = 'assets/notwatching/hugo_stats\.json'
+  target = 'css'
+
+[[build.cachebusters]]
+  source = 'postcss\.config\.js'
+  target = 'css'
+
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+
+  [[module.mounts]]
+    source = "hugo_stats.json"
+    target = "assets/notwatching/hugo_stats.json"
+    disableWatch = true

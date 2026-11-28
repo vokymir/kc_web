@@ -1,13 +1,13 @@
 {{ define "head" }}{{ partial "search-head.html" . }}{{ end }}
 {{ define "main" }}
-<div class="container py-5" data-pagefind-ignore>
+<div class="container section" data-pagefind-ignore>
   <div class="text-center">
-    <p class="display-1 fw-bold text-primary mb-0" aria-hidden="true">404</p>
+    <p class="display-1 fw-bold text-brand mb-0" aria-hidden="true">404</p>
     <h1 class="h2">{{ .Title }}</h1>
     <div class="lead mx-auto prose">{{ .Content }}</div>
     <a class="btn btn-primary" href="/">{{ .Params.button }}</a>
   </div>
-  <section class="mt-5" aria-labelledby="search-heading">
+  <section class="space-top" aria-labelledby="search-heading">
     <h2 id="search-heading" class="h4">{{ .Params.search_title }}</h2>
     {{ partial "search-box.html" . }}
   </section>

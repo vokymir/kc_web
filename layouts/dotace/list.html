@@ -1,17 +1,12 @@
 {{ define "main" }}
-<div class="container py-5">
+<div class="container section">
   <div class="prose"><h1>{{ .Title }}</h1>{{ .Content }}</div>
   {{ range .Pages.ByDate.Reverse }}
-  <article class="border-top border-4 border-secondary pt-4 mt-5" id="{{ path.Base .Path }}">
-    <div class="d-flex flex-column flex-sm-row gap-3">
-      {{ if .Params.poster }}{{ partial "poster.html" . }}{{ end }}
-      <div class="prose"><h2>{{ .Title }}</h2>{{ .Content }}</div>
-    </div>
+  {{ $id := path.Base .Path }}{{ $entry := . }}
+  <article class="entry" aria-labelledby="{{ $id }}-heading">
+    <div class="prose"><h2 id="{{ $id }}-heading">{{ .Title }}</h2>{{ .Content }}</div>
+    {{ with .Params.image }}{{ partial "image.html" (dict "page" $entry "image" . "alt" $entry.Params.alt "width" 800 "sizes" "(min-width: 992px) 800px, 100vw" "class" "img-fluid rounded space-top") }}{{ end }}
   </article>
   {{ end }}
 </div>
-<dialog id="lightbox" class="lightbox" aria-label="{{ hugo.Data.site.ui.lightbox_label }}">
-  <form method="dialog"><button class="btn-close lightbox__close" aria-label="{{ hugo.Data.site.ui.close }}"></button></form>
-  <img alt="">
-</dialog>
 {{ end }}

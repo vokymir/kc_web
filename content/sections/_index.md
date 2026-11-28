@@ -1,6 +1,12 @@
----
-title: Sekce úvodní stránky
-build: {render: never, list: local}      # data only: no pages of their own
-cascade:
-  build: {render: never, list: local}
----
++++
+title = "Sekce úvodní stránky"
+
+# Data only: these pages are never rendered, they are shown elsewhere
+[build]
+  render = "never"
+  list = "local"
+
+[cascade.build]
+  render = "never"
+  list = "local"
++++

@@ -1,0 +1,38 @@
+# All texts of the templates. Another language = another file (i18n/en.toml ...) plus content.
+
+# --- Accessibility ---
+skip_link = { other = "Přeskočit na obsah" }
+menu_button = { other = "Menu" }
+main_nav = { other = "Hlavní menu" }
+footer_nav = { other = "Odkazy" }
+new_window = { other = "(otevře se v novém okně)" }
+
+# --- Footer ---
+copyright = { other = "© {{ .since }} – {{ .year }} {{ .owner }}" }
+webmaster = { other = "Správce webu" }
+manage_cookies = { other = "Nastavení cookies" }
+
+# --- Link buttons: default label by link type ---
+link_facebook = { other = "Facebook" }
+link_instagram = { other = "Instagram" }
+link_youtube = { other = "YouTube" }
+link_messenger = { other = "Messenger" }
+link_web = { other = "Web" }
+
+# --- Cookie banner ---
+consent_label = { other = "Cookies a soukromí" }
+consent_text = { other = "Ukládáme jen cookie s vaší volbou. Statistiky návštěvnosti jsou anonymní a bez cookies. Vložený obsah (mapy, kalendář, YouTube, Google Disk) načteme až s vaším souhlasem." }
+consent_more = { other = "Podrobnosti" }
+consent_reject = { other = "Odmítnout" }
+consent_accept = { other = "Povolit vložený obsah" }
+
+# --- Embedded third-party content ---
+embed_text = { other = "Tento obsah poskytuje {{ .provider }}. Po načtení může ukládat cookies a zpracovávat vaše údaje." }
+embed_accept = { other = "Načíst obsah" }
+embed_open = { other = "Otevřít u poskytovatele" }
+embed_loading = { other = "Načítám obsah…" }
+embed_provider_default = { other = "třetí strana" }
+gdrive_title = { other = "Soubory na Google Disku" }
+
+# --- Search ---
+search_unavailable = { other = "Vyhledávání funguje na sestaveném webu (npm run build)." }

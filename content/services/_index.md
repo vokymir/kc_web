@@ -1,6 +1,12 @@
----
-title: Služby
-build: {render: never, list: local}      # cards only, no pages of their own
-cascade:
-  build: {render: never, list: local}
----
++++
+title = "Služby"
+
+# Data only: these pages are never rendered, they are shown elsewhere
+[build]
+  render = "never"
+  list = "local"
+
+[cascade.build]
+  render = "never"
+  list = "local"
++++

@@ -1,19 +1,23 @@
-<h2 id="{{ .Params.id }}-heading">{{ .Title }}</h2>
+{{ $id := path.Base .Path }}
+<h2 id="{{ $id }}-heading">{{ .Title }}</h2>
 <div class="lead mb-3">{{ .Content }}</div>
 {{ partial "embed.html" .Params.embed }}
 <div class="row g-4 mt-1">
+  {{ with .Params.schedule }}
   <div class="col-lg-6">
-    <h3 class="h5">{{ .Params.schedule_title }}</h3>
-    <dl class="row mb-0">{{ range .Params.schedule }}
+    <h3 class="h5">{{ $.Params.schedule_title }}</h3>
+    <dl class="row mb-0">{{ range . }}
       <dt class="col-sm-4 col-xl-3 small text-uppercase">{{ .day }}</dt>
       <dd class="col-sm-8 col-xl-9 mb-3 mb-sm-2">{{ range .items }}
-        <div>{{ with .time }}<strong>{{ . }}</strong> {{ end }}{{ if .href }}<a href="{{ .href }}">{{ .text }}</a>{{ else }}{{ .text }}{{ end }}{{ with .note }} <span>({{ . }})</span>{{ end }}</div>
+        <div>{{ with .time }}<strong>{{ . }}</strong> {{ end }}{{ if .url }}<a href="{{ .url }}">{{ .label }}</a>{{ else }}{{ .label }}{{ end }}{{ with .note }} <span>({{ . }})</span>{{ end }}</div>
       {{ end }}</dd>
     {{ end }}</dl>
   </div>
+  {{ end }}
+  {{ with .Params.howto }}
   <div class="col-lg-6">
     <div class="accordion" id="howto">
-      {{ range $i, $h := .Params.howto }}
+      {{ range $i, $h := . }}
       <div class="accordion-item">
         <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#howto-{{ $i }}" aria-expanded="false" aria-controls="howto-{{ $i }}">{{ $h.title }}</button></h3>
         <div id="howto-{{ $i }}" class="accordion-collapse collapse" data-bs-parent="#howto">
@@ -23,4 +27,5 @@
       {{ end }}
     </div>
   </div>
+  {{ end }}
 </div>

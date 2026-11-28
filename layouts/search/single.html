@@ -1,7 +1,7 @@
 {{ define "head" }}{{ partial "search-head.html" . }}{{ end }}
 {{ define "main" }}
-<div class="container py-5" data-pagefind-ignore>
-  <div class="prose mb-4"><h1>{{ .Title }}</h1>{{ .Content }}</div>
+<div class="container section" data-pagefind-ignore>
+  <div class="prose space-bottom"><h1>{{ .Title }}</h1>{{ .Content }}</div>
   {{ partial "search-box.html" . }}
 </div>
 {{ end }}

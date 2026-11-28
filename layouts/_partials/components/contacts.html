@@ -1,26 +1,28 @@
-<h2 id="{{ .Params.id }}-heading" class="mb-4">{{ .Title }}</h2>
+{{ $id := path.Base .Path }}
+<h2 id="{{ $id }}-heading" class="space-bottom">{{ .Title }}</h2>
 <div class="row g-4">
   <div class="col-md-6">
     <h3 class="h5">{{ .Params.org_name }}</h3>
-    <address class="mb-0"><dl class="row mb-0">{{ range .Params.facts }}{{ if .value }}
+    {{ with .Params.facts }}<address class="mb-0"><dl class="row mb-0">{{ range . }}{{ if .value }}
       <dt class="col-sm-5 col-lg-4 small text-uppercase">{{ .label }}</dt>
-      <dd class="col-sm-7 col-lg-8 mb-3 mb-sm-2">{{ if .href }}<a href="{{ .href }}">{{ .value }}</a>{{ else }}{{ .value }}{{ end }}</dd>
-    {{ end }}{{ end }}</dl></address>
+      <dd class="col-sm-7 col-lg-8 mb-3 mb-sm-2">{{ if .url }}<a href="{{ .url }}">{{ .value }}</a>{{ else }}{{ .value }}{{ end }}</dd>
+    {{ end }}{{ end }}</dl></address>{{ end }}
   </div>
   <div class="col-md-6">
-    <h3 class="h5">{{ .Params.people_title }}</h3>
-    <address><ul class="list-unstyled mb-0">{{ range .Params.people }}
-      <li class="mb-2"><strong>{{ .name }}</strong>, {{ .role }}<br><a href="tel:{{ replace .phone " " "" }}">{{ .phone }}</a><br><a href="mailto:{{ .email }}">{{ .email }}</a></li>
+    {{ with .Params.people }}
+    <h3 class="h5">{{ $.Params.people_title }}</h3>
+    <address><ul class="list-unstyled mb-0">{{ range . }}
+      <li class="mb-2"><strong>{{ .name }}</strong>{{ with .role }}, {{ . }}{{ end }}{{ with .phone }}<br><a href="tel:{{ replace . " " "" }}">{{ . }}</a>{{ end }}{{ with .email }}<br><a href="mailto:{{ . }}">{{ . }}</a>{{ end }}</li>
     {{ end }}</ul></address>
-    <h3 class="h5 mt-4">{{ .Params.links_title }}</h3>
-    {{ partial "links.html" .Params.links }}
+    {{ end }}
+    {{ with .Params.links }}<h3 class="h5 space-top">{{ $.Params.links_title }}</h3>{{ partial "links.html" . }}{{ end }}
   </div>
   {{ with .Params.donate }}
   <div class="col-12">
     <div class="card card-body mx-auto donate">
-      <div class="d-flex flex-column flex-md-row align-items-center justify-content-center gap-4 text-center text-md-start">
+      <div class="d-flex flex-column flex-md-row align-items-center justify-content-center gap-md text-center text-md-start">
         <div><h3 class="h5">{{ .title }}</h3><p class="mb-0">{{ .account }}</p></div>
-        {{ partial "image.html" (dict "src" .image "alt" .alt "width" 144 "sizes" "9rem" "class" "donate-qr") }}
+        {{ with .image }}{{ partial "image.html" (dict "page" $ "image" . "alt" $.Params.donate.alt "width" 144 "sizes" "9rem" "class" "donate-qr") }}{{ end }}
       </div>
     </div>
   </div>

@@ -1,11 +1,9 @@
-{{ with hugo.Data.consent }}
-<div id="consent" class="consent fixed-bottom bg-dark text-white shadow d-none" role="region" aria-label="{{ .title }}" tabindex="-1" data-days="{{ .days }}">
+<div id="consent" class="consent fixed-bottom bg-dark text-white shadow d-none" role="region" aria-label="{{ i18n "consent_label" }}" tabindex="-1" data-days="{{ with site.Params.consent }}{{ .days }}{{ end }}">
   <div class="container py-2 small d-flex flex-wrap align-items-center justify-content-between gap-2">
-    <p class="mb-0">{{ .text }} <a class="link-warning" href="{{ .more_url }}">{{ .more_label }}</a></p>
+    <p class="mb-0">{{ i18n "consent_text" }} <a class="link-accent" href="{{ with site.Params.consent }}{{ .policy_url }}{{ end }}">{{ i18n "consent_more" }}</a></p>
     <div class="d-flex flex-wrap gap-2">
-      <button type="button" class="btn btn-light btn-sm" data-consent="none">{{ .reject }}</button>
-      <button type="button" class="btn btn-light btn-sm" data-consent="all">{{ .accept }}</button>
+      <button type="button" class="btn btn-light btn-sm" data-consent="none">{{ i18n "consent_reject" }}</button>
+      <button type="button" class="btn btn-light btn-sm" data-consent="all">{{ i18n "consent_accept" }}</button>
     </div>
   </div>
 </div>
-{{ end }}
