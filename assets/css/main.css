@@ -1,8 +1,8 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 
 /* ---------- Fonts ---------- */
-@font-face{font-family:Ubuntu;font-weight:400;font-display:swap;src:url(/fonts/Ubuntu-Regular.woff2) format("woff2")}
-@font-face{font-family:Ubuntu;font-weight:700;font-display:swap;src:url(/fonts/Ubuntu-Bold.woff2) format("woff2")}
+@font-face{font-family:Ubuntu;font-weight:400;font-display:swap;src:url(/fonts/ubuntu-v21-latin-regular.woff2) format("woff2")}
+@font-face{font-family:Ubuntu;font-weight:700;font-display:swap;src:url(/fonts/ubuntu-v21-latin-700.woff2) format("woff2")}
 
 /* ---------- Design tokens: change colours, spacing and sizes here, nowhere else ---------- */
 :root{
