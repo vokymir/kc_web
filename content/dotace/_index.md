@@ -4,6 +4,10 @@ description = "Projekty Komenského centra podpořené z dotací"
 outputs = ["html"]   # entries have no pages of their own, so an RSS feed would link nowhere
 
 # Entries are shown on this page only
+[build]
+  render = "always"
+  list = "local"
+
 [cascade.build]
   render = "never"
   list = "local"
