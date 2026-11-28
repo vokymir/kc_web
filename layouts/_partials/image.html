@@ -10,7 +10,9 @@
 
   {{ with $.page }}
     {{ $img = .Resources.Get $imageName }}
-  {{ else }}
+  {{ end }}
+
+  {{ if not $img }}
     {{ $img = resources.Get (printf "images/%s" $imageName) }}
   {{ end }}
 
