@@ -1,11 +1,13 @@
 +++
 title = "Přednášky Martina Šimka"
 weight = 5
-image = "prednasky.svg"
+image = "prednaska.jpg"
 alt = "Přednáška v sále centra"
 
 links = [
-  { type = "youtube", url = "https://www.youtube.com/playlist?list=PLGcraFcNVZaRX0dqBwheL-ei9L5b-93Fp", label = "Záznamy přednášek" },
+  { type = "youtube", url = "https://www.youtube.com/kcentrum/playlists", 
+    label = "Záznamy přednášek" },
 ]
 +++
-Série přednášek na aktuální témata. Zdarma, otevřené všem, s prostorem pro otázky a diskusi. Záznamy najdete na YouTube.
+Série přednášek na aktuální témata. Zdarma, otevřené všem, s prostorem pro
+otázky a diskusi. Záznamy najdete na YouTube.
