@@ -46,13 +46,7 @@ jobs:
       - name: Build website
         env:
           HUGO_BASEURL: ${{ vars.SITE_BASE_URL }}
-        run: |
-          test -n "$HUGO_BASEURL" || {
-            echo "SITE_BASE_URL is not configured"
-            exit 1
-          }
-
-          hugo --cleanDestinationDir --gc --minify
+        run: npm run build
 
       # Upload public/ to Rozhled
       - name: Deploy via FTP

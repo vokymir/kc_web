@@ -7,8 +7,14 @@
 <meta name="description" content="{{ .Description | default site.Params.description }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
-<link rel="preload" href="/fonts/Ubuntu-Regular.woff2" as="font" type="font/woff2" crossorigin>
-{{ with resources.Get "css/main.css" | css.PostCSS | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+<link rel="preload" href="/fonts/ubuntu-v21-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+{{ with (templates.Defer (dict "key" "global")) }}
+  {{ with resources.Get "css/main.css" | css.PostCSS | minify | fingerprint }}
+    <link rel="stylesheet"
+          href="{{ .RelPermalink }}"
+          integrity="{{ .Data.Integrity }}">
+  {{ end }}
+{{ end }}
 {{ with resources.Get "js/main.js" | js.Build (dict "minify" true "target" "es2019") | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
 {{ with site.Params.goatcounter }}<script data-goatcounter="{{ . }}" async src="https://gc.zgo.at/count.js"></script>{{ end }}
 {{ block "head" . }}{{ end }}
