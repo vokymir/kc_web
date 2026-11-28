@@ -1,6 +1,5 @@
-# Source of public/redirects.conf (nginx) and public/redirects.caddyfile (Caddy).
-# Another server = another template in layouts/ (home.<format>.<suffix>) + an entry in config/_default/hugo.toml.
-# Anything not listed ends on the 404 page; old ?page_id= URLs fall back to the home page.
+# Source of public/redirects.conf (nginx), redirects.caddyfile (Caddy)
+# and .htaccess (Apache).
 
 # --- Old paths on this domain ---
 paths = [
@@ -24,15 +23,15 @@ paths = [
 
 # --- Old prestice.evangnet.cz/?page_id=N ---
 page_ids = [
-  { id = 135, to = "https://kcentrum.eu/#sbor" },
-  { id = 976, to = "https://kcentrum.eu/#sbor" },
-  { id = 909, to = "https://kcentrum.eu/#kdo-jsme" },
-  { id = 52, to = "https://kcentrum.eu/#kdo-jsme" },
-  { id = 9, to = "https://kcentrum.eu/#kontakt" },
-  { id = 913, to = "https://kcentrum.eu/#sluzby" },
-  { id = 915, to = "https://kcentrum.eu/#rr" },
-  { id = 917, to = "https://kcentrum.eu/#sluzby" },
-  { id = 2, to = "https://kcentrum.eu/#mc" },
-  { id = 1533, to = "https://kcentrum.eu/fotogalerie/" },
-  { id = 2921, to = "https://kcentrum.eu/dotace/" },
+  { id = 135, to = "/#sbor" },
+  { id = 976, to = "/#sbor" },
+  { id = 909, to = "/#kdo-jsme" },
+  { id = 52, to = "/#kdo-jsme" },
+  { id = 9, to = "/#kontakt" },
+  { id = 913, to = "/#sluzby" },
+  { id = 915, to = "/#rr" },
+  { id = 917, to = "/#sluzby" },
+  { id = 2, to = "/#mc" },
+  { id = 1533, to = "/fotogalerie/" },
+  { id = 2921, to = "/dotace/" },
 ]

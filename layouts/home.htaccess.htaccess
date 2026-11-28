@@ -6,7 +6,7 @@ RewriteEngine On
 # --- Old WordPress URLs: ?page_id=N ---
 {{ range hugo.Data.redirects.page_ids -}}
 RewriteCond %{QUERY_STRING} (^|&)page_id={{ .id }}(&|$)
-RewriteRule ^ {{ .to }} [R=301,L,NE,QSD]
+RewriteRule ^ {{ printf "%s%s" site.BaseURL (strings.TrimPrefix "/" .to) }} [R=301,L,NE,QSD]
 {{ end }}
 
 # --- Old paths on this domain ---

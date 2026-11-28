@@ -1,12 +1,17 @@
-# Generated from data/redirects.toml. Paste into the matching site block of your Caddyfile.
-# --- this site: old paths -> new places ---
+# Generated from data/redirects.toml.
+# Paste into the matching site block of your Caddyfile.
+
+# --- Old paths on this domain ---
 {{ range hugo.Data.redirects.paths -}}
 redir {{ .from }} "{{ .to }}" 301
 redir {{ .from }}/ "{{ .to }}" 301
 {{ end }}
-# --- old site on another domain: ?page_id=N (the catch-all must stay last) ---
+
+# --- Old site on another domain: ?page_id=N ---
 {{ range hugo.Data.redirects.page_ids -}}
+{{ $target := printf "%s%s" site.BaseURL (strings.TrimPrefix "/" .to) -}}
 @page{{ .id }} query page_id={{ .id }}
-redir @page{{ .id }} "{{ .to }}" 301
+redir @page{{ .id }} "{{ $target }}" 301
 {{ end -}}
+
 redir "{{ site.BaseURL }}" 301
