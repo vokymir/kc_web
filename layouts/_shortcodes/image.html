@@ -4,6 +4,7 @@
 {{ errorf "site-image shortcode requires an image parameter: %s" .Position }}
 {{- else -}}
 {{- partial "image.html" (dict
+"page" .Page
 "image" $image
 "alt" (.Get "alt")
 "width" (default 800 (.Get "width"))
