@@ -1,11 +1,27 @@
-+++
-title = "Mobilní vůz pro Denní stacionář v Přešticích"
-date = 2017-11-01T00:00:00Z
-+++
-**Operační program:** IROP, 3. výzva MAS Aktivios – Infrastruktura pro sociální služby
+---
+title: "Mobilní vůz pro Denní stacionář v Přešticích"
+date: 2017-11-01
+draft: false
+---
+
+{{< image
+  image="dotace/eu_mmr.jpg"
+  alt="Logo EU a Ministerstva pro místní rozvoj"
+  width=500
+  sizes="500px"
+  class="img-fluid"
+>}}
 
 **Registrační číslo:** CZ.06.4.59/0.0/0.0/16_072/0011748
 
-**Předmět:** pořízení vozu pro ambulantní služby stacionáře, s prostorem pro přepravu invalidního vozíku.
+**Cíl projektu:** Cílem projektu je pořízení automobilu určeného pro ambulantní
+služby denního stacionáře
 
-*Projekt je spolufinancován Evropskou unií z Fondu pro regionální rozvoj v rámci IROP pod záštitou MMR ČR.*
+**Předmět projektu:** V rámci projektu dojde k pořízení automobilu. Žadatel má
+dle vlastních zkušeností a zkušeností provozovatele denního stacionáře základní
+požadavky na vůz: dvě řady samostatných sedadel, snadný nástup i do zadních řad,
+variabilita prostoru vzhledem k potřebám uživatelů, velký úložný prostor –
+možnost transportu invalidního vozíku.
+
+*Projekt je spolufinancován Evropskou unií z Fondu pro regionální rozvoj v rámci
+IROP pod záštitou MMR ČR.*
