@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "hugo server",
-    "build": "hugo build --gc && pagefind --site public"
+    "build": "hugo build --cleanDestinationDir --gc --minify && pagefind --site public"
   },
   "devDependencies": {
     "@fullhuman/postcss-purgecss": "^5.0.0",
