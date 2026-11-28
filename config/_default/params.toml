@@ -1,5 +1,6 @@
 # --- Search engines and link previews (pages can override with their own description) ---
 description = "Výstavy, přednášky, koncerty, práce s dětmi, péče o seniory, tanec, bohoslužby. Místo, kde se slova naplňují v činech."
+noindex = false
 
 # --- Footer ---
 copyright_since = 2022

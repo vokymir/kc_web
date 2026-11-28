@@ -46,6 +46,7 @@ jobs:
       - name: Build website
         env:
           HUGO_BASEURL: ${{ vars.SITE_BASE_URL }}
+          HUGO_PARAMS_NOINDEX: "true" # remove for production website
         run: npm run build
 
       # Upload public/ to Rozhled
