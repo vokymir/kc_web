@@ -24,7 +24,7 @@ items = [
 [[schedule]]
 day = "Úterý"
 items = [
-  { time = "17:00–19:00", label = "Royal Rangers", url = "#rr" },
+  { time = "17:00–19:00", label = "Schůzka Royal Rangers", url = "#rr" },
 ]
 
 [[schedule]]
@@ -43,7 +43,7 @@ items = [
 [[schedule]]
 day = "Neděle"
 items = [
-  { time = "9:00–10:30", label = "Bohoslužba", url = "#sbor" },
+  { time = "9:00–10:00", label = "Bohoslužba", url = "#sbor" },
 ]
 
 [[schedule]]
@@ -56,15 +56,16 @@ items = [
 [[howto]]
 title = "Přidat do Google kalendáře"
 steps = [
-  "V pravém dolním rohu kalendáře klikněte na **+** nebo na nápis **Google Kalendář**.",
+  "V dolním rohu kalendáře klikněte na **+** nebo na nápis **Google Kalendář**.",
   "Otevře se váš kalendář s nabídkou našich kalendářů. Vyberte, které chcete, nebo klikněte na **Přidat vše**.",
 ]
 
 [[howto]]
 title = "Přidat do iPhonu"
 steps = [
-  "Na iPhonu klepněte na odkaz a potvrďte odběr: [Kalendář 1](webcal://calendar.google.com/calendar/ical/c_g0c3gva8e48q9tb2g1m4k4scm4%40group.calendar.google.com/public/basic.ics), [Kalendář 2](webcal://calendar.google.com/calendar/ical/c_edcdbc2fbb5cc804bd4ffb31e2242a5f5a01ba6fc445fdc7f4043989911ee6f5%40group.calendar.google.com/public/basic.ics), [Kalendář 3](webcal://calendar.google.com/calendar/ical/c_n6moegca8nfk5fipbul9k5912o%40group.calendar.google.com/public/basic.ics)",
+  "Na iPhonu klepněte na odkaz a potvrďte odběr: [ČCE](webcal://calendar.google.com/calendar/ical/c_g0c3gva8e48q9tb2g1m4k4scm4%40group.calendar.google.com/public/basic.ics), [Mateřské centrum](webcal://calendar.google.com/calendar/ical/c_edcdbc2fbb5cc804bd4ffb31e2242a5f5a01ba6fc445fdc7f4043989911ee6f5%40group.calendar.google.com/public/basic.ics), [Royal Rangers](webcal://calendar.google.com/calendar/ical/c_n6moegca8nfk5fipbul9k5912o%40group.calendar.google.com/public/basic.ics)",
   "Případně v Nastavení → Kalendář → Účty → Přidat účet → Jiné → Přidat odebíraný kalendář.",
 ]
 +++
-Všechny akce na jednom místě. Přidejte si kalendář do svého telefonu, ať vám nic neuteče.
+Všechny akce na jednom místě. Přidejte si kalendář do svého telefonu, anebo nás
+sledujte na sociálních sítích.
