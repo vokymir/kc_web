@@ -3,7 +3,7 @@ title = "Kurz základů křesťanství"
 url = "/kurz/"
 description = "Kurz pro výpomocné, laické kazatele."
 
-# Recorded lectures. No url = hidden (TODO: playlist)
+# Recorded lectures. No url = hidden 
 [embed]
 url = "https://www.youtube-nocookie.com/embed/videoseries?si=nsx0-RriaNr4u1uy&amp;list=PLGcraFcNVZaRny9a9zWhLotMxaAxZ_WGd"
 open_url = "https://www.youtube.com/playlist?list=PLGcraFcNVZaRny9a9zWhLotMxaAxZ_WGd"

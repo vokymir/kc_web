@@ -369,8 +369,6 @@ Generating a redirect file does not configure the web server by itself. `.htacce
 
 ### Redirect TODO before the production switch
 
-- [ ] Get the actual datovka.
-- [ ] (opt) find out if messenger link really works
 - [ ] Review all entries in `data/redirects.toml`; replace any staging or hard-coded production hostnames with root-relative internal destinations.
 - [ ] Make the Nginx, Caddy and Apache templates handle `page_ids` consistently, using the build's `baseURL` where a redirect must leave the legacy host.
 - [ ] Remove or correct any catch-all redirect that sends arbitrary unknown paths to the homepage. Unknown URLs should normally return a 404; only unknown legacy `page_id` requests should use a deliberate fallback.
