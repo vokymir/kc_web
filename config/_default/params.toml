@@ -13,7 +13,7 @@ goatcounter = "https://kcentrum.goatcounter.com/count"
 # --- Header ---
 [brand]
   name = "Komenského centrum"   # short name; the long one is the hero title
-  image = "cjak_logo_jednoduche.png"            # file in assets/images/
+  image = "loga/cjak_logo_jednoduche.png"            # file in assets/images/
 
 # --- Cookie banner (texts: i18n/) ---
 [consent]

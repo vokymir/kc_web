@@ -1,32 +1,48 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="{{ site.Language.Locale }}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
-<meta name="description" content="{{ .Description | default site.Params.description }}">
-<link rel="canonical" href="{{ .Permalink }}">
-{{ if site.Params.noindex }}
-<meta name="robots" content="noindex, nofollow">
-{{ end }}
-{{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
-<link rel="preload" href="/fonts/ubuntu-v21-latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin>
-{{ with (templates.Defer (dict "key" "global")) }}
-  {{ with resources.Get "css/main.css" | css.PostCSS | minify | fingerprint }}
-    <link rel="stylesheet"
-          href="{{ .RelPermalink }}"
-          integrity="{{ .Data.Integrity }}">
-  {{ end }}
-{{ end }}
-{{ with resources.Get "js/main.js" | js.Build (dict "minify" true "target" "es2019") | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
-{{ with site.Params.goatcounter }}<script data-goatcounter="{{ . }}" async src="https://gc.zgo.at/count.js"></script>{{ end }}
-{{ block "head" . }}{{ end }}
-</head>
-<body>
-<a class="visually-hidden-focusable btn btn-secondary m-2" href="#main">{{ i18n "skip_link" }}</a>
-{{ partial "header.html" . }}
-<main id="main" tabindex="-1" data-pagefind-body>{{ block "main" . }}{{ end }}</main>
-{{ partial "footer.html" . }}
-{{ partial "consent.html" . }}
-</body>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+		<meta name="description" content="{{ .Description | default site.Params.description }}">
+		<link rel="canonical" href="{{ .Permalink }}">
+
+		<link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+		<link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+		<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+		<link rel="icon" type="image/png" sizes="192x192" href="/favicons/android-chrome-192x192.png">
+		<link rel="icon" type="image/png" sizes="512x512" href="/favicons/android-chrome-512x512.png">
+
+		{{ if site.Params.noindex }}
+		<meta name="robots" content="noindex, nofollow">
+		{{ end }}
+
+		{{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
+
+		<link rel="preload" href="/fonts/ubuntu-v21-latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin>
+
+		{{ with (templates.Defer (dict "key" "global")) }}
+      {{ with resources.Get "css/main.css" | css.PostCSS | minify | fingerprint }}
+        <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+      {{ end }}
+		{{ end }}
+
+		{{ with resources.Get "js/main.js" | js.Build (dict "minify" true "target" "es2019") | fingerprint }}
+      <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+    {{ end }}
+
+		{{ with site.Params.goatcounter }}
+      <script data-goatcounter="{{ . }}" async src="https://gc.zgo.at/count.js"></script>
+    {{ end }}
+
+		{{ block "head" . }}{{ end }}
+	</head>
+	<body>
+		<a class="visually-hidden-focusable btn btn-secondary m-2" href="#main">{{ i18n "skip_link" }}</a>
+		{{ partial "header.html" . }}
+		<main id="main" tabindex="-1" data-pagefind-body>{{ block "main" . }}{{ end }}</main>
+		{{ partial "footer.html" . }}
+		{{ partial "consent.html" . }}
+	</body>
 </html>
