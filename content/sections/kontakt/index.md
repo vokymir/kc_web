@@ -11,7 +11,7 @@ facts = [
   { label = "Provozovatel", value = "Farní sbor ČCE v Přešticích" },
   { label = "Adresa", value = "Rebcova 557, 334 01 Přeštice" },
   { label = "IČO", value = "48333123" },
-  { label = "Datová schránka", value = "???" },   # TODO
+  { label = "Datová schránka", value = "7nqthts" },
   { label = "Bankovní účet", value = "2700094457/2010" },
   { label = "E-mail sboru", value = "prestice@evangnet.cz", url = "mailto:prestice@evangnet.cz" },
 ]
