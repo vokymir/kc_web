@@ -32,8 +32,10 @@
       <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
     {{ end }}
 
-		{{ with site.Params.goatcounter }}
-      <script data-goatcounter="{{ . }}" async src="https://gc.zgo.at/count.js"></script>
+		{{ if site.Params.noindex }}
+      {{ with site.Params.goatcounter }}
+        <script data-goatcounter="{{ . }}" async src="https://gc.zgo.at/count.js"></script>
+      {{ end }}
     {{ end }}
 
 		{{ block "head" . }}{{ end }}
