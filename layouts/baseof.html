@@ -32,7 +32,7 @@
       <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
     {{ end }}
 
-		{{ if site.Params.noindex }}
+		{{ if not site.Params.noindex }}
       {{ with site.Params.goatcounter }}
         <script data-goatcounter="{{ . }}" async src="https://gc.zgo.at/count.js"></script>
       {{ end }}
